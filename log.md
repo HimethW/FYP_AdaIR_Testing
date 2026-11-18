@@ -968,3 +968,14 @@ OneRestore, equal images per class. First on Elgin, then (user) "dont use elgin 
   untrained StaticIR-from-BandIR claims, wording fixes (init = AdaIR with frequency branch off; TF32 for CDD-11;
   GPU-hours), CDD-11 recipe ablation table (A27-A30), a ~15 h per-component ablation plan (not started; needs OK),
   BibTeX for the missing teacher / setup citations.
+- 2026-11-19: presentation figures (user: mask shapes image, restored images vs released / fine-tuned AdaIR, comparison
+  table) in /home/minura/Himeth/results/presentation_11_19/ (README.md there).
+  - 1a / 1b: the four bands at their starting shapes; learned bands per block and degradation at epoch 20, drawn from
+    the logged shape_params.csv (tools/present_masks.py).
+  - 2: restored images (tools/present_visuals.py, CPU), one row per set (Rain100L, SOTS, R+N, H+N, H+R, CDD H+R), each
+    the image with the median PSNR gain over released AdaIR, with a zoom strip. Fine-tuned AdaIR column NOT included:
+    its weights are only on Elgin, which is unreachable from qbits (No route to host); the picks are saved so the
+    column can be added on the same images later. The qbits GPU reports an NVML driver/library mismatch (torch sees
+    no CUDA), hence CPU.
+  - 3a / 3b: Table 6 / Table 7 style tables from the eval JSONs (tools/present_tables.py); numbers match the paper
+    draft; 3a adds a "gain over fine-tuned" row, 3b adds BandIR+ (x8) unranked.
