@@ -979,3 +979,4 @@ OneRestore, equal images per class. First on Elgin, then (user) "dont use elgin 
     no CUDA), hence CPU.
   - 3a / 3b: Table 6 / Table 7 style tables from the eval JSONs (tools/present_tables.py); numbers match the paper
     draft; 3a adds a "gain over fine-tuned" row, 3b adds BandIR+ (x8) unranked.
+  - Added vertical versions of 1a / 1b (`*_vertical.png`) at the user's request.

@@ -134,14 +134,68 @@ def fig_learned(params, out):
     plt.close(fig)
 
 
+def fig_four_bands_vertical(out):
+    m = masks(start_params())
+    names = [("dot", "Dot"), ("star", "Star"), ("lobe", "Lobe"), ("rest", "Rest")]
+    fig, axes = plt.subplots(5, 1, figsize=(3.6, 16.2))
+    for ax, (i, (b, title)) in zip(axes, enumerate(names)):
+        tint = hex2rgb(RGB[b]) if b != "rest" else np.array([0.45, 0.45, 0.45])
+        ax.imshow(1 - m[i][..., None] * (1 - tint), interpolation="bilinear")
+        ax.set_xticks([]), ax.set_yticks([])
+        for s in ax.spines.values():
+            s.set_color("#888888"), s.set_linewidth(0.6)
+        ax.set_title(title, fontsize=14)
+    paint(axes[4], m)
+    axes[4].set_title("All four together", fontsize=14)
+    fig.suptitle("BandIR's four\nfrequency bands\n(starting shapes)", fontsize=14, y=0.995)
+    fig.text(0.5, 0.008, "Centre = lowest frequencies,\nedges = highest.", ha="center", fontsize=11, color="#444444")
+    fig.tight_layout(rect=(0, 0.03, 1, 0.962))
+    fig.savefig(os.path.join(out, "1a_four_bands_vertical.png"), dpi=200, facecolor="white")
+    plt.close(fig)
+
+
+def fig_learned_vertical(params, out):
+    rows = [("start", "Start\n(before training)")] + COLUMNS
+    fig, axes = plt.subplots(len(rows), len(BLOCKS), figsize=(2.6 * len(BLOCKS) + 1.7, 2.75 * len(rows) + 1.5))
+    for r, (deg, dlabel) in enumerate(rows):
+        for c, (blk, blabel) in enumerate(BLOCKS):
+            ax = axes[r, c]
+            if deg == "start":
+                m = masks(start_params(params[("clean", blk)][0]["dot_r"]))
+                lab = m.argmax(0)
+                area = [100 * np.mean(lab == i) for i in range(4)]
+            else:
+                p, area = params[(deg, blk)]
+                m = masks(p)
+            paint(ax, m)
+            ax.set_xlabel(" / ".join(f"{a:.0f}" for a in area) + " %", fontsize=10,
+                          color="#666666" if deg == "start" else "#111111")
+            if r == 0:
+                ax.set_title(blabel, fontsize=12)
+            if c == 0:
+                ax.set_ylabel(dlabel, fontsize=12)
+    fig.suptitle("Learned frequency bands of BandIR\n(epoch 20)", fontsize=15, y=0.997)
+    handles = [Patch(facecolor=RGB[b], edgecolor="#888888", label=lab) for b, lab in
+               [("dot", "dot (lowest)"), ("star", "star"), ("lobe", "lobe (left/right high)"), ("rest", "rest")]]
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.972), ncol=2, frameon=False, fontsize=11)
+    fig.text(0.5, 0.004, "Under each panel: % of the spectrum in\ndot / star / lobe / rest (mean of 20 test images).",
+             ha="center", fontsize=10, color="#444444")
+    fig.tight_layout(rect=(0, 0.02, 1, 0.952))
+    fig.savefig(os.path.join(out, "1b_learned_bands_vertical.png"), dpi=200, facecolor="white")
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--params", required=True)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
+    params = read_params(args.params)
     fig_four_bands(args.out)
-    fig_learned(read_params(args.params), args.out)
+    fig_learned(params, args.out)
+    fig_four_bands_vertical(args.out)
+    fig_learned_vertical(params, args.out)
     print("wrote", args.out)
 
 
