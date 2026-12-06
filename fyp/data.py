@@ -12,8 +12,9 @@ Tasks (label used by DCPT; both haze+rain sources share a class):
   haze_rain        5  OTS hazy + streak layer of a random Rain100L train pair -> clear
   haze_rain_cdd11  5  CDD-11 train haze_rain -> clear                              (data/CDD-11/train)
 
-CDD-11 run (its own 6 DCPT classes, not mixed with the tasks above):
-  cdd_low 0, cdd_haze 1, cdd_rain 2, cdd_haze_rain 3, cdd_low_haze 4, cdd_low_rain 5
+CDD-11 runs (their own DCPT classes, not mixed with the tasks above):
+  cdd_low 0, cdd_haze 1, cdd_rain 2, cdd_haze_rain 3, cdd_low_haze 4, cdd_low_rain 5   (cdd6: these 6)
+  cdd_snow 6, cdd_low_snow 7, cdd_haze_snow 8, cdd_low_haze_rain 9, cdd_low_haze_snow 10   (cdd11: all 11)
   CDD-11 train/<class> -> train/clear, minus the 40 scenes in splits/cdd11_val_scenes.txt (held out for
   validation and the loss-mix search; every class shares the same scenes, so no held-out scene is ever trained on)
 
@@ -25,6 +26,7 @@ count // n times plus a random remainder, like AdaIR's list repetition. Presets:
             (mixture sizes are our choice; the old ratios are unknown)
   cdd6      the 6 CDD-11 classes, 1,143 each (every training scene once per class per epoch, so the
             classes are exactly balanced): 6,858 samples
+  cdd11     all 11 CDD-11 classes, 1,143 each: 12,573 samples
 """
 import os
 import random
@@ -40,8 +42,12 @@ from utils.image_utils import random_augmentation
 LABELS = {"denoise": 0, "derain": 1, "dehaze": 2, "haze_noise": 3, "rain_noise": 4,
           "haze_rain": 5, "haze_rain_cdd11": 5}
 CLASS_NAMES = ["noise", "rain", "haze", "haze+noise", "rain+noise", "haze+rain"]
-CDD_CLASSES = ("low", "haze", "rain", "haze_rain", "low_haze", "low_rain")  # CDD-11 folder names
-CDD_CLASS_NAMES = ["low", "haze", "rain", "haze+rain", "low+haze", "low+rain"]
+# CDD-11 folder names. The first 6 are the 6-class run's (labels 0-5 unchanged); the last 5 complete the 11 classes.
+CDD_CLASSES = ("low", "haze", "rain", "haze_rain", "low_haze", "low_rain",
+               "snow", "low_snow", "haze_snow", "low_haze_rain", "low_haze_snow")
+CDD_CLASS_NAMES = ["low", "haze", "rain", "haze+rain", "low+haze", "low+rain",
+                   "snow", "low+snow", "haze+snow", "low+haze+rain", "low+haze+snow"]
+CDD6 = CDD_CLASSES[:6]
 for _i, _c in enumerate(CDD_CLASSES):
     LABELS[f"cdd_{_c}"] = _i
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -51,7 +57,8 @@ PRESETS = {
     "aio3": {"denoise": 15432, "derain": 24000, "dehaze": 72135},
     "aio3_mix": {"denoise": 15432, "derain": 24000, "dehaze": 72135, "haze_noise": 12000,
                  "rain_noise": 12000, "haze_rain": 12000, "haze_rain_cdd11": 12000},
-    "cdd6": {f"cdd_{c}": 1143 for c in CDD_CLASSES},
+    "cdd6": {f"cdd_{c}": 1143 for c in CDD6},
+    "cdd11": {f"cdd_{c}": 1143 for c in CDD_CLASSES},
 }
 
 
@@ -60,10 +67,10 @@ def is_cdd(counts):
 
 
 def class_names(counts):
-    """DCPT class names for a task mix (the CDD-11 run has its own 6 classes)."""
+    """DCPT class names for a task mix (CDD-11 runs have their own classes: 6 for cdd6, 11 for cdd11)."""
     if is_cdd(counts):
         assert all(t.startswith("cdd_") for t in counts), "CDD-11 classes cannot be mixed with the other tasks"
-        return CDD_CLASS_NAMES
+        return CDD_CLASS_NAMES[:max(LABELS[t] for t in counts) + 1]
     return CLASS_NAMES
 
 

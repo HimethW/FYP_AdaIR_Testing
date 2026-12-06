@@ -980,3 +980,43 @@ OneRestore, equal images per class. First on Elgin, then (user) "dont use elgin 
   - 3a / 3b: Table 6 / Table 7 style tables from the eval JSONs (tools/present_tables.py); numbers match the paper
     draft; 3a adds a "gain over fine-tuned" row, 3b adds BandIR+ (x8) unranked.
   - Added vertical versions of 1a / 1b (`*_vertical.png`) at the user's request.
+- 2026-12-07: freed space on qbits (/home was 100% full, 2 MB free; shared by all users) for the planned 150-epoch
+  from-scratch CDD-11 run. User: delete only inside the Himeth folder, keep the important checkpoints. Deleted the
+  intermediate checkpoints: runs/cdd6_ft_ema999 (all), runs/cdd6_ft and runs/cdd6_ft256 (all epochs + last.pt),
+  runs/cdd6_ft384 epochs 1-4 + last.pt, runs/ours_ft steps 60k-95k + iter_20k-80k + last.pt; and the caches
+  .cache/pip, .cache/conda_pkgs, .cache/ms-playwright, .tmp. Kept: runs/cdd6_ft384/epochs/epoch_05.pt (final
+  CDD-11 model), runs/ours_ft/epochs/step_0099730.pt (final all-in-one model), runs/cdd6_dcpt/last.pt,
+  runs/ours_dcpt/last.pt, and every JSON / log. /home free: 2 MB -> 15 GB. qbits GPU works again (torch sees CUDA).
+
+### CDD-11 from scratch, all 11 classes, 150 epochs (planned 2026-12-07, qbits)
+User: train our final architecture (BandIR: 4 shaped bands + SGB + BSA, `--variant shaped`) from scratch (no
+checkpoint) on all 11 CDD-11 classes for 150 epochs, with every method of the 6-class run, for the best possible
+numbers; about 2 weeks available. Run on qbits (user; ~5-6 days vs ~10-11 on Elgin).
+- Space: qbits /home was full, so (user OK, inside Himeth only) also deleted data/Train (the all-in-one training
+  set, AdaIR's own BSD400 + WED / Rain100L / RESIDE OTS) after checking Elgin's copy byte for byte (79,740 files,
+  md5 identical; manifest kept in data/Train_md5_2026-12-07.txt). /home free: 15 -> 29 GB.
+- Data: the 5 missing classes (snow, low_snow, haze_snow, low_haze_rain, low_haze_snow) read from the official HF
+  zips (gy65896/CDD-11, user OK, ~11 GB); tools/prepare_data.py CDD_DIRS now lists all 11 classes + clear.
+- Code: fyp/data.py CDD_CLASSES = the 6 old classes (labels 0-5 unchanged) + the 5 new (6-10), preset `cdd11`
+  (1,143 per class = 12,573 per epoch, 392 steps of 32); DCPT class names follow the run's classes. fyp/evaluate.py
+  presets `cdd11` / `cdd11val` (`cdd6` unchanged). train_fyp.py: held-out validation sets follow the run's
+  classes; new --test_every, --keep_epochs_every, --mix_every (space out the ~1 h full test, the weights and the
+  search over 150 epochs) and --epoch_offset (a crop stage numbers its epochs after the previous one, 121-150).
+  tools/cdd_table.py: 11-class table vs published 11-type means (AdaIR retrained by M2IR 28.40, OneRestore 28.47,
+  EvoIR 28.88, MoCE-IR-S 29.05, BioIR-B 30.54; from the 2026-11-07 literature list, re-check before quoting).
+  Smoke tests (3 classes, tiny epochs) passed: DCPT from scratch, search every N epochs, keep / test every N,
+  epoch numbering 141, 384 px + gradient checkpointing, mix a handed between stages, 11-class table.
+- Recipe (scripts/run_cdd11_scratch.sh, one chain, re-running resumes):
+  0. DCPT from random weights: whole network trainable (nothing pretrained to freeze) + 11-class classifier,
+     5,000 iterations x 32 crops (as the main run's DCPT length).
+  1. Epochs 1-120, 128-px crops: AdaIR's from-scratch schedule (AdamW 2e-4, 15 warm-up epochs, cosine to 1e-6,
+     wd 0.01), loss a*L1 + (1-a)*(1-MS-SSIM) + 0.1*FFT with the look-ahead mix search every 5 epochs, EMA 0.999
+     with warm-up. Full test (11 x 200, OneRestore protocol, 512-px tiles, TF32, EMA) + weights every 10 epochs.
+  2. Epochs 121-140, 256-px crops (5e-5 -> 1e-6), 3. epochs 141-150, 384-px crops (3e-5 -> 1e-6, gradient
+     checkpointing): test + weights every 5 epochs and at each stage's end.
+  4. Best tested epoch -> tile size re-chosen on 20 held-out scenes per class (384 / 512 / 640 / 720) -> one full
+     test, plain and x8.
+  Estimate on qbits: DCPT ~6 h, stage 1 ~45-50 h, stage 2 ~27 h, stage 3 ~35 h, final ~9 h: ~5-6 days.
+  Disk: ~6 GB of checkpoints (tested epochs + each stage's last.pt).
+- Launch: runs/cdd11_launch_when_ready.sh waits for the download, checks all 12 folders (1,183 / 200), waits for a
+  free GPU, then starts the chain (log runs/cdd11_scratch.out; per stage runs/cdd11_*/train.log, test/table.md).

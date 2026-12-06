@@ -307,8 +307,9 @@ def step_nhhaze(root):
 
 
 CDD_WANT = {"train": 1183, "test": 200}
-# the 6 classes of our CDD-11 run (no snow, no triple mixtures) + their shared clean images
-CDD_DIRS = ("clear", "low", "haze", "rain", "haze_rain", "low_haze", "low_rain")
+# all 11 CDD-11 classes + their shared clean images (the 6-class run used only the first 7 folders)
+CDD_DIRS = ("clear", "low", "haze", "rain", "haze_rain", "low_haze", "low_rain",
+            "snow", "low_snow", "haze_snow", "low_haze_rain", "low_haze_snow")
 
 
 def step_cdd11(root):

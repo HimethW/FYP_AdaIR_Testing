@@ -24,7 +24,7 @@ import torch
 import torch.nn.functional as F
 from PIL import Image
 
-from fyp.data import CDD_CLASSES, cdd_val_scenes
+from fyp.data import CDD6, CDD_CLASSES, cdd_val_scenes
 from fyp.metrics import psnr_ssim
 from tools.mixtures import add_noise
 from utils.image_utils import crop_img
@@ -104,8 +104,10 @@ PRESETS = {
     "paper3": ["bsd68_s15", "bsd68_s25", "bsd68_s50", "rain100l", "sots"],
     "main": ["bsd68_s15", "bsd68_s25", "bsd68_s50", "rain100l", "sots", "sots_unseen", "sots_seen",
              "haze_noise25", "haze_noise25_unseen", "rain_noise25", "haze_rain", "haze_rain_unseen", "haze_rain_cdd11"],
-    "cdd6": [f"cdd11_{c}" for c in CDD_CLASSES],
-    "cdd6val": [f"cdd11val_{c}" for c in CDD_CLASSES],
+    "cdd6": [f"cdd11_{c}" for c in CDD6],
+    "cdd6val": [f"cdd11val_{c}" for c in CDD6],
+    "cdd11": [f"cdd11_{c}" for c in CDD_CLASSES],
+    "cdd11val": [f"cdd11val_{c}" for c in CDD_CLASSES],
     "extra": ["urban100_s15", "urban100_s25", "urban100_s50", "kodak24_s15", "kodak24_s25", "kodak24_s50",
               "ohaze_41_45", "nhhaze_51_55", "ohaze", "nhhaze"],
 }

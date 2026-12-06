@@ -19,8 +19,10 @@ is the same 32 crops per step as 4 x 8 on one GPU (no BatchNorm, so the gradient
 Checkpoints are interchangeable between 1 and N GPUs.
   torchrun --standalone --nproc_per_node 2 train_fyp.py ... --batch 4 --accum 4
 
-CDD-11 run (--tasks cdd6, its own 6 DCPT classes; --epochs N sets iters = N x steps per epoch and keeps the
-weights at the end of every epoch in <run>/epochs/epoch_XX.pt):
+CDD-11 runs (--tasks cdd6 or cdd11, their own 6 / 11 DCPT classes; --epochs N sets iters = N x steps per epoch
+and keeps the weights at the end of every epoch in <run>/epochs/epoch_XX.pt, or every --keep_epochs_every epochs;
+--test_every / --mix_every space out the per-epoch test and the loss-mix search for long runs; --epoch_offset
+numbers a later crop stage's epochs after the previous stage's, e.g. 121-140):
   python train_fyp.py --name cdd6_dcpt --stage dcpt --tasks cdd6 --iters 2000 --batch 2 --accum 16 \
       --init ckpt/adair3d.ckpt --init_backbone --freeze_backbone -1
   python train_fyp.py --name cdd6_ft --tasks cdd6 --epochs 20 --init runs/cdd6_dcpt/last.pt --lr 1e-4 \
@@ -31,7 +33,7 @@ the loss is a * L1 + (1 - a) * (1 - MS-SSIM) + 0.1 * FFT-L1 (patches/losses.py M
 epoch from the second on, --mix_pop candidate values of a (the current one + children of the two best from the
 last search: a random blend of the two plus Gaussian noise, kept in --mix_bounds) each train a copy of the model
 for --mix_k optimiser steps on the same batches, and are scored by PSNR on the held-out validation crops (40
-scenes x 6 classes, centre --mix_crop crops; classes weigh equally). The best copy is kept, with its steps (the
+scenes x the run's classes, centre --mix_crop crops; classes weigh equally). The best copy is kept, with its steps (the
 batches are the first ones of the epoch, so no data is lost), and its a is used until the next search. EvoIR
 scores candidates on frozen weights, which always favours whichever loss term is currently smaller; training a
 copy per candidate measures what each mix actually does to the restored images.
@@ -64,7 +66,7 @@ from torch.utils.data import DataLoader
 from torch.utils.data.distributed import DistributedSampler
 from torch.utils.tensorboard import SummaryWriter
 
-from fyp.data import CDD_CLASSES, LABELS, TrainSet, class_names, is_cdd, parse_tasks, worker_init
+from fyp.data import LABELS, TrainSet, class_names, is_cdd, parse_tasks, worker_init
 from fyp.evaluate import Tiled, evaluate, load_sample, resolve, test_sets
 from fyp.models import VARIANTS, build_model, is_backbone, load_weights
 from patches.dcpt import DCPT
@@ -77,8 +79,6 @@ DCPT_VAL = {"bsd68_s25": LABELS["denoise"], "rain100l": LABELS["derain"], "sots_
             "haze_noise25_unseen": LABELS["haze_noise"], "rain_noise25": LABELS["rain_noise"],
             "haze_rain_unseen": LABELS["haze_rain"], "haze_rain_cdd11": LABELS["haze_rain_cdd11"]}
 # CDD-11 run: validation and DCPT checks on the 40 held-out training scenes (the test split is never used here)
-CDD_VAL_SETS = [f"cdd11val_{c}" for c in CDD_CLASSES]
-CDD_DCPT_VAL = {f"cdd11val_{c}": LABELS[f"cdd_{c}"] for c in CDD_CLASSES}
 
 
 def get_args():
@@ -102,6 +102,7 @@ def get_args():
                    help="mix = a * L1 + (1 - a) * (1 - MS-SSIM) + fft_weight * FFT-L1")
     p.add_argument("--mix_a", type=float, default=0.8, help="starting L1 weight a of --loss mix (EvoIR's start)")
     p.add_argument("--mix_search", action="store_true", help="look-ahead search of a every epoch (see above)")
+    p.add_argument("--mix_every", type=int, default=1, help="search at the start of every N-th epoch (N = 1: each)")
     p.add_argument("--mix_pop", type=int, default=3, help="candidates per search (the current a included)")
     p.add_argument("--mix_k", type=int, default=20, help="look-ahead optimiser steps per candidate")
     p.add_argument("--mix_bounds", type=float, nargs=2, default=(0.1, 1.0), help="range of a (1 = no MS-SSIM)")
@@ -139,6 +140,11 @@ def get_args():
     p.add_argument("--test_sets", nargs="*", default=[],
                    help="with --epochs: evaluate the EMA weights on these full test sets after every epoch, written "
                         "to <run>/test/epoch_XX.json (+ the CDD-11 comparison table for cdd6)")
+    p.add_argument("--test_every", type=int, default=1, help="per-epoch test every N epochs (and after the last)")
+    p.add_argument("--keep_epochs_every", type=int, default=1,
+                   help="keep the epoch weights every N epochs (and the last); N = 1: every epoch")
+    p.add_argument("--epoch_offset", type=int, default=0,
+                   help="added to epoch numbers in file names / logs (a crop stage that continues a previous run)")
     p.add_argument("--test_protocol", default="onerestore", choices=("adair", "full", "onerestore"))
     p.add_argument("--test_tile", type=int, default=0,
                    help="per-epoch test on tile x tile pieces of each image (fyp.evaluate.Tiled); 0 = whole image")
@@ -369,8 +375,9 @@ def main():
         + (f" ({world} GPUs)" if world > 1 else ""))
     sets = test_sets(args.data)
     cdd = is_cdd(counts)
-    val_names = resolve(CDD_VAL_SETS if cdd else VAL_SETS, sets)
-    dcpt_labels = CDD_DCPT_VAL if cdd else DCPT_VAL
+    # CDD-11: the held-out scenes of the run's own classes (6 for cdd6, 11 for cdd11)
+    val_names = resolve([f"cdd11val_{t[len('cdd_'):]}" for t in counts] if cdd else VAL_SETS, sets)
+    dcpt_labels = {f"cdd11val_{t[len('cdd_'):]}": LABELS[t] for t in counts} if cdd else DCPT_VAL
     log(f"params: {sum(p.numel() for p in model.parameters()) / 1e6:.2f}M; val sets: {val_names}")
     mix = None
     if args.mix_search:
@@ -378,7 +385,8 @@ def main():
         mix_crops = load_crops(sets, val_names, args.mix_crop)
         mix_rng = random.Random(args.seed + 2024)
         log(f"mix search: {sum(len(v[0]) for v in mix_crops.values())} validation crops of {args.mix_crop} px, "
-            f"{args.mix_pop} candidates x {args.mix_k} steps at the start of epochs 2-{args.epochs or '?'}")
+            f"{args.mix_pop} candidates x {args.mix_k} steps at the start of "
+            + (f"epochs 2-{args.epochs or '?'}" if args.mix_every == 1 else f"every {args.mix_every}th epoch"))
 
     step, epoch = 0, 0
     last = os.path.join(run, "last.pt")
@@ -540,7 +548,8 @@ def main():
 
     try:
         while step < args.iters and not stop["flag"]:
-            if mix is not None and step > 0 and step % steps_per_epoch == 0 and step != mix["last"]:
+            if (mix is not None and step > 0 and step % steps_per_epoch == 0 and step != mix["last"]
+                    and (step // steps_per_epoch) % args.mix_every == 0):
                 mix_search()
                 acc, t0, n_img = {}, time.time(), 0
             if frozen and args.freeze_backbone > 0 and step >= args.freeze_backbone:
@@ -661,15 +670,20 @@ def main():
                 checkpoint(last)
             if main_proc and step % args.keep_every == 0:
                 checkpoint(os.path.join(run, f"iter_{step:07d}.pt"))
-            if main_proc and end_of_epoch:  # every epoch's weights are kept (no optimiser state)
-                os.makedirs(os.path.join(run, "epochs"), exist_ok=True)
-                ep = step // steps_per_epoch
-                save(os.path.join(run, "epochs", f"epoch_{ep:02d}.pt"),
-                     {"model": model.state_dict(), "ema": ema.state if ema else None, "step": step, "epoch": ep,
-                      "variant": args.variant, "stage": args.stage, "mix_a": getattr(loss_fn, "a", None),
-                      "args": vars(args)})
-                log(f"epoch {ep} done (step {step}): weights kept in epochs/epoch_{ep:02d}.pt")
-                if args.test_sets:
+            if main_proc and end_of_epoch:  # epoch weights kept (no optimiser state), every --keep_epochs_every
+                ep_run = step // steps_per_epoch  # epoch within this run
+                ep = ep_run + args.epoch_offset   # epoch number used in names and logs
+                tag = f"epoch_{ep:03d}" if args.epochs + args.epoch_offset >= 100 else f"epoch_{ep:02d}"
+                if ep_run % args.keep_epochs_every == 0 or step == args.iters:
+                    os.makedirs(os.path.join(run, "epochs"), exist_ok=True)
+                    save(os.path.join(run, "epochs", f"{tag}.pt"),
+                         {"model": model.state_dict(), "ema": ema.state if ema else None, "step": step, "epoch": ep,
+                          "variant": args.variant, "stage": args.stage, "mix_a": getattr(loss_fn, "a", None),
+                          "args": vars(args)})
+                    log(f"epoch {ep} done (step {step}): weights kept in epochs/{tag}.pt")
+                else:
+                    log(f"epoch {ep} done (step {step})")
+                if args.test_sets and (ep_run % args.test_every == 0 or step == args.iters):
                     t_test = time.time()
                     test_net = build_model(args.variant).to(device)
                     test_net.load_state_dict(ema.state if ema is not None else model.state_dict())
@@ -685,7 +699,7 @@ def main():
                     del test_net
                     model.train()
                     os.makedirs(os.path.join(run, "test"), exist_ok=True)
-                    with open(os.path.join(run, "test", f"epoch_{ep:02d}.json"), "w") as f:
+                    with open(os.path.join(run, "test", f"{tag}.json"), "w") as f:
                         json.dump({"epoch": ep, "step": step, "ema": ema is not None, "protocol": args.test_protocol,
                                    "tf32": args.test_tf32, "tile": args.test_tile, "mix_a": getattr(loss_fn, "a", None), "results": res}, f)
                     mean_psnr = float(np.mean([v["psnr"] for v in res.values()]))
