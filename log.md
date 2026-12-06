@@ -1020,3 +1020,6 @@ numbers; about 2 weeks available. Run on qbits (user; ~5-6 days vs ~10-11 on Elg
   Disk: ~6 GB of checkpoints (tested epochs + each stage's last.pt).
 - Launch: runs/cdd11_launch_when_ready.sh waits for the download, checks all 12 folders (1,183 / 200), waits for a
   free GPU, then starts the chain (log runs/cdd11_scratch.out; per stage runs/cdd11_*/train.log, test/table.md).
+- 2026-12-07 03:30: download done (all 12 folders 1,183 / 200), watcher launched the chain. DCPT from scratch: 4.8 img/s
+  (whole network trainable, 12.9 GB), so 5,000 iterations take ~9.3 h (ends ~12:45); step 200: pixel L1 0.024 (from
+  0.16), 11-class accuracy 0.24 (chance 0.09), no non-finite steps. Revised total ~5.4 days (finish ~Dec 12 evening).
