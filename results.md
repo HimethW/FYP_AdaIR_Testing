@@ -945,3 +945,24 @@ Final model (cdd6_ft384 epoch 5), full CDD-11 test (200 per class), PSNR / SSIM:
   haze+rain -0.56. These are where a next step would go.
 - Path to the final model (no flips): 26.32 (stage 1, whole image) -> 27.10 (256 tiles) -> 27.63 (256-px crops) ->
   28.27 (512 tiles) -> 28.57 (384-px crops).
+
+### A31. CDD-11, all 11 classes, BandIR from scratch (runs/cdd11_s128, 128-px crops, in progress 2026-12-08)
+
+DCPT from random weights (5,000 iterations): held-out 11-class top-1 0.882. Then stage 1 (AdaIR's from-scratch
+schedule, 128-px crops). Full CDD-11 test (11 x 200 images, OneRestore protocol, 512-px tiles, EMA, TF32), PSNR / SSIM:
+
+| model | low | haze | rain | haze+rain | low+haze | low+rain | snow | low+snow | haze+snow | low+haze+rain | low+haze+snow | **mean (11)** |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ours, epoch 10 | 24.98 / 0.7841 | 24.60 / 0.9663 | 28.19 / 0.8763 | 23.19 / 0.8534 | 21.85 / 0.7661 | 22.96 / 0.7142 | 29.26 / 0.9403 | 22.61 / 0.7198 | 23.53 / 0.9155 | 21.06 / 0.7010 | 20.83 / 0.7046 | **23.91 / 0.8129** |
+| ours, epoch 20 | 25.44 / 0.8071 | 26.50 / 0.9764 | 30.09 / 0.9404 | 24.85 / 0.9253 | 23.17 / 0.7934 | 24.13 / 0.7669 | 31.43 / 0.9572 | 23.67 / 0.7562 | 25.29 / 0.9367 | 22.51 / 0.7529 | 22.34 / 0.7443 | **25.40 / 0.8506** |
+| ours, epoch 30 | 25.66 / 0.8161 | 27.97 / 0.9798 | 31.27 / 0.9513 | 25.74 / 0.9366 | 23.74 / 0.8038 | 24.50 / 0.7801 | 32.41 / 0.9635 | 24.11 / 0.7711 | 26.40 / 0.9467 | 22.98 / 0.7663 | 23.09 / 0.7617 | **26.17 / 0.8615** |
+| ours, epoch 40 | 25.83 / 0.8212 | 28.86 / 0.9827 | 32.02 / 0.9560 | 26.56 / 0.9446 | 24.25 / 0.8111 | 24.78 / 0.7881 | 33.18 / 0.9676 | 24.39 / 0.7799 | 27.35 / 0.9538 | 23.46 / 0.7751 | 23.62 / 0.7722 | **26.76 / 0.8684** |
+| ours, epoch 50 | 25.94 / 0.8248 | 29.73 / 0.9854 | 32.45 / 0.9602 | 27.16 / 0.9502 | 24.54 / 0.8153 | 24.97 / 0.7936 | 33.65 / 0.9712 | 24.60 / 0.7859 | 28.15 / 0.9587 | 23.83 / 0.7812 | 23.97 / 0.7791 | **27.18 / 0.8732** |
+| ours, epoch 60 | 26.06 / 0.8261 | 30.35 / 0.9859 | 32.88 / 0.9619 | 27.77 / 0.9524 | 24.78 / 0.8166 | 25.07 / 0.7949 | 34.01 / 0.9716 | 24.75 / 0.7884 | 28.59 / 0.9601 | 24.15 / 0.7837 | 24.23 / 0.7831 | **27.51 / 0.8750** |
+| ours, epoch 70 | 26.23 / 0.8277 | 31.06 / 0.9876 | 33.24 / 0.9641 | 28.47 / 0.9561 | 25.06 / 0.8197 | 25.28 / 0.7983 | 34.42 / 0.9740 | 24.99 / 0.7915 | 29.05 / 0.9631 | 24.46 / 0.7874 | 24.45 / 0.7865 | **27.88 / 0.8778** |
+| BioIR (its repo's CDD.xlsx, likely the small model) | 27.14 / 0.8338 | 34.77 / 0.9922 | 34.48 / 0.9696 | 31.64 / 0.9676 | 26.11 / 0.8297 | 26.17 / 0.8088 | 36.26 / 0.9792 | 26.01 / 0.8035 | 31.60 / 0.9721 | 25.22 / 0.7992 | 25.34 / 0.8015 | **29.52 / 0.8870** |
+
+Published 11-type means (literature list, re-check before quoting): AdaIR retrained by M2IR 28.40, OneRestore 28.47,
+EvoIR 28.88, MoCE-IR-S 29.05, BioIR-B 30.54. Epoch 70 vs the repo's BioIR: low -0.91, haze -3.71, rain -1.24,
+haze+rain -3.17, low+haze -1.05, low+rain -0.89, snow -1.84, low+snow -1.02, haze+snow -2.55, low+haze+rain -0.76,
+low+haze+snow -0.89. The 256 / 384-px stages were lengthened to 80 + 30 epochs after this (log.md 2026-12-08).

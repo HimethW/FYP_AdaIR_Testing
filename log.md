@@ -1023,3 +1023,26 @@ numbers; about 2 weeks available. Run on qbits (user; ~5-6 days vs ~10-11 on Elg
 - 2026-12-07 03:30: download done (all 12 folders 1,183 / 200), watcher launched the chain. DCPT from scratch: 4.8 img/s
   (whole network trainable, 12.9 GB), so 5,000 iterations take ~9.3 h (ends ~12:45); step 200: pixel L1 0.024 (from
   0.16), 11-class accuracy 0.24 (chance 0.09), no non-finite steps. Revised total ~5.4 days (finish ~Dec 12 evening).
+- 2026-12-07 12:52: DCPT finished (5,000 iterations): held-out 11-class top-1 0.882 (low / haze / rain 1.00, the
+  mixes 0.80-0.90), pixel L1 0.0014. Stage 1 (128-px crops) started straight after: 12.5 img/s, 13.8 GB.
+- 2026-12-08 18:30: stage 1 at epoch 74 / 120. Full CDD-11 test every 10 epochs (results.md A31): 23.91 (ep 10) ->
+  25.40 -> 26.17 -> 26.76 -> 27.18 -> 27.51 -> **27.88 / 0.8778 (ep 70)**, still +0.3-0.4 dB per 10 epochs. Mix
+  search moved a from 1.0 to 0.87-0.96. The full test takes ~57 min (11 x 200 images, 512-px tiles).
+- 2026-12-08: **BioIR checked** (github c-yn/BioIR, Single_Composite/): CDD-11 scored with OneRestore's protocol
+  (cdd_metrics.py: full images, skimage PSNR / SSIM, win 7), so directly comparable with ours. Training
+  (options/CDD-Base.yml, BioIR-B: dim 48, blocks 3/3/6): 300k iterations x 8 crops of 256 px, AdamW 1e-3 cosine to
+  1e-7, L1 + 0.1 FFT, no pretraining; the small BioIR (CDD.yml: dim 32, blocks 1/1/2) uses batch 24. The repo's
+  CDD.xlsx (most likely the small model) gives an 11-type mean of 29.52 / 0.8870 (per class in A31); BioIR-B's 30.54
+  is still from the literature list, not checked against its paper. Our 150-epoch plan is ~0.9M 256-px-equivalent
+  crops, ~2.7x less than BioIR-B; at epoch 70 we trail the repo's BioIR most on haze (-3.71), haze+rain (-3.17)
+  and haze+snow (-2.55), the classes the larger crops fixed in the 6-class run.
+- 2026-12-08 18:35: **large-crop stages lengthened** (user's call, to aim above BioIR-B): stage 2 = epochs 121-200
+  at 256-px crops (80 epochs, lr 1e-4 -> 1e-6; was 20 at 5e-5), stage 3 = epochs 201-230 at 384-px crops (30
+  epochs, lr 5e-5 -> 1e-6; was 10 at 3e-5); total ~2.2M 256-px-equivalent crops, close to BioIR-B. Test + weights
+  every 5 epochs as before. Stage 1 unchanged. Hand-over: the old chain's bash (pid 225708) was stopped while the
+  stage-1 python (pid 248003) kept running; a detached watcher (pid 321179) starts the edited
+  scripts/run_cdd11_scratch.sh once that python exits (finished stages are skipped; if stage 1 died, it resumes).
+  Measured speeds (6-class run): 256 px 3.0 img/s (~70 min per 12,573-crop epoch), 384 px 1.1 img/s (~3.2 h).
+  Estimate: stage 1 ends ~Dec 9 13:00, stage 2 ~4.6 days (to ~Dec 14 03:00), stage 3 ~4.3 days (to ~Dec 18
+  10:00), final tile check + x8 test ~9 h: **done ~Dec 18 evening** (2-week budget ends ~Dec 21). Disk: ~5 GB
+  more weights (22 kept epochs x 238 MB); /home has 17 GB free (shared).
