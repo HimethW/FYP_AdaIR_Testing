@@ -1046,3 +1046,9 @@ numbers; about 2 weeks available. Run on qbits (user; ~5-6 days vs ~10-11 on Elg
   Estimate: stage 1 ends ~Dec 9 13:00, stage 2 ~4.6 days (to ~Dec 14 03:00), stage 3 ~4.3 days (to ~Dec 18
   10:00), final tile check + x8 test ~9 h: **done ~Dec 18 evening** (2-week budget ends ~Dec 21). Disk: ~5 GB
   more weights (22 kept epochs x 238 MB); /home has 17 GB free (shared).
+- 2026-12-09 13:43: **stage 1 (128-px crops) finished**, 47,040 iterations. Full test: 28.10 (ep 80), 28.22 (ep 90),
+  28.34 (ep 100), 28.34 (ep 110), **28.33 / 0.8804 (ep 120)**: flat from epoch 100 as the lr reached ~1e-6 (results.md
+  A31). Epoch 120: -0.07 vs AdaIR (M2IR), -0.14 vs OneRestore; haze -3.11 and haze+rain -2.42 vs the repo's BioIR.
+  Final mix a 0.8135. The watcher started the lengthened chain at 13:43:22 (stage 2, epochs 121-200, 256-px crops,
+  mix a 0.8135, lr 1e-4); 3.2 img/s, 13.6 GB, so ~66 min per epoch + a test and a search every 5 epochs: stage 2
+  ends ~Dec 14 00:00, stage 3 ~Dec 18 morning, final x8 ~Dec 18 evening (unchanged).
