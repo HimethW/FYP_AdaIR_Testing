@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BandIR animations</title>
+<!--
+  BandIR slide animations (three.js). Open through a local web server, e.g.
+    cd slides_anim && python -m http.server 8090 --bind 127.0.0.1
+    http://127.0.0.1:8090/index.html?clip=overview
+  URL options:
+    clip=overview | bandsplit | bsa | shapes | dcpt
+    orbit=1    drag the camera with the mouse instead of the scripted camera
+    title=0    hide the clip title (top right)
+    w=1920&h=1080   output size (render.js sets these)
+  Keys in the browser: space = pause, left/right = step 0.5 s, 0 = restart.
+-->
+<style>
+  @font-face { font-family: 'JBM'; font-weight: 400; src: url(vendor/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'JBM'; font-weight: 500; src: url(vendor/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'JBM'; font-weight: 700; src: url(vendor/fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'JBMG'; font-weight: 400; src: url(vendor/fonts/jetbrains-mono-greek-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'JBMG'; font-weight: 500; src: url(vendor/fonts/jetbrains-mono-greek-500-normal.woff2) format('woff2'); }
+  :root { --u: 1px; }
+  html, body { margin: 0; height: 100%; background: #0b0f17; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #0b0f17; overflow: hidden; }
+  #stage canvas { display: block; }
+  #labels { position: absolute; left: 0; top: 0; pointer-events: none; }
+  .tag, #pill, #ttl, #clock {
+    font-family: 'JBM', 'JBMG', 'DejaVu Sans Mono', monospace;
+    letter-spacing: 0;
+  }
+  .tag {
+    white-space: nowrap;
+    font-size: calc(24 * var(--u));
+    font-weight: 500;
+    line-height: 1.25;
+    padding: calc(4 * var(--u)) calc(10 * var(--u));
+    background: rgba(9, 13, 21, 0.86);
+    border: calc(1.5 * var(--u)) solid;
+    border-radius: calc(4 * var(--u));
+  }
+  .tag.small { font-size: calc(20 * var(--u)); padding: calc(2 * var(--u)) calc(7 * var(--u)); }
+  .tag.big { font-size: calc(28 * var(--u)); }
+  .tag.plain { background: none; border: none; padding: 0; }
+  .tag .sw { display: inline-block; width: calc(13 * var(--u)); height: calc(13 * var(--u)); border-radius: calc(2 * var(--u)); margin-right: calc(3 * var(--u)); vertical-align: -1px; }
+  .tag .sw:last-of-type { margin-right: calc(10 * var(--u)); }
+  .tag .mut { color: #8d9bb0; }
+  #pill {
+    position: absolute; left: calc(36 * var(--u)); top: calc(30 * var(--u));
+    font-size: calc(27 * var(--u)); font-weight: 500; color: #e9eef5;
+    display: flex; align-items: center; gap: calc(14 * var(--u));
+  }
+  #pill .dot { width: calc(15 * var(--u)); height: calc(15 * var(--u)); border-radius: 50%; background: #9fe8ff; }
+  #ttl {
+    position: absolute; right: calc(36 * var(--u)); top: calc(30 * var(--u));
+    font-size: calc(25 * var(--u)); font-weight: 500; color: #ecaed6; text-align: right;
+  }
+  #pill, #ttl { z-index: 5; }
+  #clock { position: absolute; right: 12px; bottom: 10px; font-size: 13px; color: #56657a; }
+</style>
+<script type="importmap">
+  { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+  <div id="stage">
+    <div id="pill"><span class="dot"></span><span id="pilltxt"></span></div>
+    <div id="ttl"></div>
+  </div>
+  <script type="module" src="anim.js"></script>
+</body>
+</html>

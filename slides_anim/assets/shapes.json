@@ -1,0 +1,176 @@
+{
+ "source": "results/meeting_10_25/mask_shapes_epoch20/shape_params.csv (block 2 = fre2, epoch-20 BandIR, mean over 20 test images)",
+ "shapes": {
+  "clean": {
+   "dot_r": 0.12795,
+   "star_theta": 0.03342986195977419,
+   "star_p": 0.49949,
+   "star_size": 0.73762,
+   "star_aspect": 1.00072,
+   "lobe_vertex": 0.59248,
+   "lobe_curv": 0.34037,
+   "lobe_theta": 0.01278279144160647,
+   "area": {
+    "dot": 0.02346,
+    "star": 0.07117,
+    "lobe": 0.29391,
+    "rest": 0.61147
+   }
+  },
+  "noise s15": {
+   "dot_r": 0.1332,
+   "star_theta": 0.03338361073459634,
+   "star_p": 0.49951,
+   "star_size": 0.73764,
+   "star_aspect": 1.00072,
+   "lobe_vertex": 0.5925,
+   "lobe_curv": 0.34046,
+   "lobe_theta": 0.012751550047995771,
+   "area": {
+    "dot": 0.02478,
+    "star": 0.07024,
+    "lobe": 0.29386,
+    "rest": 0.61111
+   }
+  },
+  "noise s25": {
+   "dot_r": 0.14556,
+   "star_theta": 0.033431432756100984,
+   "star_p": 0.4995,
+   "star_size": 0.73762,
+   "star_aspect": 1.00072,
+   "lobe_vertex": 0.59248,
+   "lobe_curv": 0.34037,
+   "lobe_theta": 0.012783489573307267,
+   "area": {
+    "dot": 0.02934,
+    "star": 0.06788,
+    "lobe": 0.29387,
+    "rest": 0.60891
+   }
+  },
+  "noise s50": {
+   "dot_r": 0.20257,
+   "star_theta": 0.033699515329207314,
+   "star_p": 0.49943,
+   "star_size": 0.73753,
+   "star_aspect": 1.0007,
+   "lobe_vertex": 0.59238,
+   "lobe_curv": 0.33988,
+   "lobe_theta": 0.012961164091160288,
+   "area": {
+    "dot": 0.05124,
+    "star": 0.05713,
+    "lobe": 0.29375,
+    "rest": 0.59789
+   }
+  },
+  "rain": {
+   "dot_r": 0.13077,
+   "star_theta": 0.03437600494728032,
+   "star_p": 0.49925,
+   "star_size": 0.73735,
+   "star_aspect": 1.00055,
+   "lobe_vertex": 0.59214,
+   "lobe_curv": 0.33861,
+   "lobe_theta": 0.013289111457610026,
+   "area": {
+    "dot": 0.02492,
+    "star": 0.06967,
+    "lobe": 0.29478,
+    "rest": 0.61064
+   }
+  },
+  "haze": {
+   "dot_r": 0.09608,
+   "star_theta": 0.038981928843293344,
+   "star_p": 0.49801,
+   "star_size": 0.73578,
+   "star_aspect": 1.00015,
+   "lobe_vertex": 0.59034,
+   "lobe_curv": 0.33002,
+   "lobe_theta": 0.01646456349868851,
+   "area": {
+    "dot": 0.01639,
+    "star": 0.07589,
+    "lobe": 0.29901,
+    "rest": 0.60872
+   }
+  },
+  "haze+noise s25": {
+   "dot_r": 0.12271,
+   "star_theta": 0.03898245244206895,
+   "star_p": 0.49801,
+   "star_size": 0.73578,
+   "star_aspect": 1.00016,
+   "lobe_vertex": 0.59034,
+   "lobe_curv": 0.33002,
+   "lobe_theta": 0.016474337342499677,
+   "area": {
+    "dot": 0.02427,
+    "star": 0.07051,
+    "lobe": 0.29899,
+    "rest": 0.60624
+   }
+  },
+  "rain+noise s25": {
+   "dot_r": 0.15449,
+   "star_theta": 0.034406548209190216,
+   "star_p": 0.49924,
+   "star_size": 0.73734,
+   "star_aspect": 1.00055,
+   "lobe_vertex": 0.59212,
+   "lobe_curv": 0.33856,
+   "lobe_theta": 0.013316513126866335,
+   "area": {
+    "dot": 0.03395,
+    "star": 0.06489,
+    "lobe": 0.29475,
+    "rest": 0.60641
+   }
+  },
+  "haze+rain (ours)": {
+   "dot_r": 0.11542,
+   "star_theta": 0.03984097990112496,
+   "star_p": 0.49778,
+   "star_size": 0.7355,
+   "star_aspect": 1.00007,
+   "lobe_vertex": 0.59,
+   "lobe_curv": 0.3284,
+   "lobe_theta": 0.01707944299416611,
+   "area": {
+    "dot": 0.02084,
+    "star": 0.07224,
+    "lobe": 0.29979,
+    "rest": 0.60713
+   }
+  },
+  "haze+rain (CDD-11)": {
+   "dot_r": 0.32111,
+   "star_theta": 0.04126883376218152,
+   "star_p": 0.49741,
+   "star_size": 0.73507,
+   "star_aspect": 0.99986,
+   "lobe_vertex": 0.58941,
+   "lobe_curv": 0.32574,
+   "lobe_theta": 0.01798317448084877,
+   "area": {
+    "dot": 0.09673,
+    "star": 0.03261,
+    "lobe": 0.30042,
+    "rest": 0.57024
+   }
+  },
+  "start": {
+   "dot_r": 0.12795,
+   "star_theta": 0.0,
+   "star_p": 0.5,
+   "star_size": 0.75,
+   "star_aspect": 1.0,
+   "lobe_vertex": 0.6,
+   "lobe_curv": 0.4,
+   "lobe_theta": 0.0,
+   "area": null
+  }
+ }
+}

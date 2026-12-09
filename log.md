@@ -1052,3 +1052,24 @@ numbers; about 2 weeks available. Run on qbits (user; ~5-6 days vs ~10-11 on Elg
   Final mix a 0.8135. The watcher started the lengthened chain at 13:43:22 (stage 2, epochs 121-200, 256-px crops,
   mix a 0.8135, lr 1e-4); 3.2 img/s, 13.6 GB, so ~66 min per epoch + a test and a search every 5 epochs: stage 2
   ends ~Dec 14 00:00, stage 3 ~Dec 18 morning, final x8 ~Dec 18 evening (unchanged).
+
+### Slide animations of the teacher (2026-12-09, for the mid-evaluation)
+- Watched the student video (23 s, 1038×588, 30 fps): a three.js page screen-recorded while orbiting by hand. Dark navy
+  background, blue grid floor, see-through pale-blue slab stacks (one slab per block), cream/cyan dots for the data
+  flow, grey arcs for skips, yellow/cyan rings around the new gates, small monospace labels, an "Input: ..." pill
+  cycling rain+haze / noise σ25 / haze, close-ups (R/G/B + dark channel, strip-pool and kernel grids) and a last
+  teacher (pink) vs student (blue) KD view.
+- Built the same style for BandIR in `slides_anim/` (three.js page `index.html` + `anim.js`, CPU renderer `render.js`,
+  `render_all.sh`, `make_assets.py`, README with how-to and tweak points). Teacher blocks are pink to match the
+  student video. Five clips in `slides_anim/out/` (1920×1080, 30 fps): 01 overview (15 s), 02 band split inside a
+  band block (15 s), 03 CA + BSA + merge (14 s), 04 SGB shapes per degradation (12.5 s), 05 DCPT then fine-tuning
+  (14 s), plus 00 all joined (68 s) and 720-px GIFs. Block counts and order from `net/model.py` and
+  `patches/shaped_bands.py`; band shapes are the learned block-2 params from
+  `results/meeting_10_25/mask_shapes_epoch20/shape_params.csv` drawn with the `band_masks()` formula; band maps use
+  the real `band_masks()` on the haze+rain image; 31.1M params, 7.45M classifier and 88% DCPT accuracy from this log.
+  Illustration only: the BSA attention weights and the DCPT class-bar heights.
+- Rendering never uses the GPU: headless Chromium with SwiftShader (CPU), frames piped into ffmpeg, no frame files
+  on disk; ~0.3-0.7 s per 1080p frame, ~19 min for all clips. Tools in `/home/minura/Himeth/anim_tools` (514 MB:
+  three 0.187.0, playwright-core 1.49.1 for Node 18, Chromium headless shell, static ffmpeg 9, libasound from the
+  Ubuntu package since there is no root). `slides_anim/out/` is gitignored (138 MB of video); re-render with
+  `bash slides_anim/render_all.sh`.
