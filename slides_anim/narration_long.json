@@ -1,0 +1,115 @@
+{
+  "_help": "Longer narration (about 2 min of speech), kept for when the video is extended. It does not fit the current clip lengths; slides_anim/narration.json is the version that fits.",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "gap": 0.35,
+  "lead": 0.5,
+  "tail": 0.9,
+  "scenes": [
+    {
+      "clip": "overview",
+      "lines": [
+        {
+          "at": 0.4,
+          "text": "This is BandIR, our teacher. A Transformer U-Net: the encoder shrinks the image, and the decoder builds it back up."
+        },
+        {
+          "at": 5.0,
+          "text": "Three band blocks sit in the decoder. Each splits the features into four frequency bands with learned shapes."
+        },
+        {
+          "at": 7.6,
+          "text": "Each one also sees the original degraded image."
+        },
+        {
+          "at": 10.2,
+          "text": "Finally, the output is added to the input image to give the restored result."
+        }
+      ]
+    },
+    {
+      "clip": "bandsplit",
+      "lines": [
+        {
+          "at": 0.4,
+          "text": "Inside a band block, the image goes through a convolution and a Fourier transform. The centre of the spectrum holds smooth parts; the edges hold fine detail."
+        },
+        {
+          "at": 4.4,
+          "text": "A small shape generator predicts eight shape numbers from these features."
+        },
+        {
+          "at": 6.9,
+          "text": "They draw four masks: a dot, a star, two side lobes, and the rest."
+        },
+        {
+          "at": 9.5,
+          "text": "Each mask keeps its own part of the spectrum, and an inverse transform turns it into a band map."
+        },
+        {
+          "at": 12.8,
+          "text": "The masks always add up to one, so nothing is lost."
+        }
+      ]
+    },
+    {
+      "clip": "bsa",
+      "lines": [
+        {
+          "at": 0.4,
+          "text": "Each band map is then combined with the decoder features, X, by cross-attention."
+        },
+        {
+          "at": 3.8,
+          "text": "Next, band self-attention: at every pixel, the four bands look at each other and decide how much of each to use."
+        },
+        {
+          "at": 8.4,
+          "text": "The bands are summed, mixed with X again, and scaled by alpha. Alpha starts at zero, so the new block starts by changing nothing."
+        }
+      ]
+    },
+    {
+      "clip": "shapes",
+      "lines": [
+        {
+          "at": 0.4,
+          "text": "The shapes are not fixed: the shape generator adapts them to every image. These are the shapes our trained model learned."
+        },
+        {
+          "at": 2.4,
+          "text": "With heavy noise, the dot grows."
+        },
+        {
+          "at": 4.8,
+          "text": "For rain and for haze, it stays small."
+        },
+        {
+          "at": 9.6,
+          "text": "For haze with rain, the dot covers almost a tenth of the spectrum."
+        }
+      ]
+    },
+    {
+      "clip": "dcpt",
+      "lines": [
+        {
+          "at": 0.4,
+          "text": "Before learning to restore, BandIR is pre-trained to recognise the degradation."
+        },
+        {
+          "at": 2.4,
+          "text": "A classifier reads decoder features from three levels and picks one of eleven degradation types."
+        },
+        {
+          "at": 5.3,
+          "text": "It reaches eighty-eight percent accuracy on held-out images, and this also trains the band blocks."
+        },
+        {
+          "at": 7.8,
+          "text": "Then the classifier is dropped, and the whole network is fine-tuned for restoration from these weights."
+        }
+      ]
+    }
+  ]
+}

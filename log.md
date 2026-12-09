@@ -1073,3 +1073,12 @@ numbers; about 2 weeks available. Run on qbits (user; ~5-6 days vs ~10-11 on Elg
   three 0.187.0, playwright-core 1.49.1 for Node 18, Chromium headless shell, static ffmpeg 9, libasound from the
   Ubuntu package since there is no root). `slides_anim/out/` is gitignored (138 MB of video); re-render with
   `bash slides_anim/render_all.sh`.
+- 2026-12-09 23:55: **voice narration** added (user's request; Kokoro full + US male voice approved by the user; asked
+  to fit the current video length for now). Kokoro-82M ONNX (`kokoro-v1.0.onnx` 325.5 MB + `voices-v1.0.bin`
+  28.2 MB, github.com/thewh1teagle/kokoro-onnx model-files-v1.0, Apache-2.0) in `anim_tools/tts_models`, run on
+  the CPU (4 threads, niced) via kokoro-onnx 0.6.1 + onnxruntime 1.32.0 in the venv `anim_tools/tts` (193 MB).
+  Script `slides_anim/narration.json` (15 lines, ~170 words, voice am_michael, speed 1.05) is timed to the clip
+  events and fits every scene (0.1-1.7 s to spare); the fuller 2-minute script is kept in `narration_long.json`
+  for a longer cut. `slides_anim/make_voice.py` + `voice_all.sh` make the narration tracks, subtitles (.srt) and a
+  timeline, and mux them (video stream copied) into `out/NN_<clip>_voice.mp4` and `out/00_bandir_all_voice.mp4`
+  (68.1 s, 41 MB). Checked: speech gaps in the joined file match the timeline, peak -1 dB, silent videos unchanged.

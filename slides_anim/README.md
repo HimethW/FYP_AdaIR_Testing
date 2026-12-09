@@ -15,6 +15,23 @@ Finished clips are in `out/` (1920×1080, 30 fps, H.264; GIFs at 720 px, 12 fps,
 | `05_dcpt.mp4` | 14 s | Stage 1 DCPT: decoder features of 3 levels → classifier → 11 CDD-11 classes (88% held-out accuracy); the class loss also trains the band blocks. Stage 2: classifier dropped, fine-tune for restoration from the DCPT weights. |
 | `00_bandir_all.mp4` | ~68 s | All five joined with short crossfades. |
 
+Narrated copies (same video, plus a voice): `NN_<clip>_voice.mp4` and `00_bandir_all_voice.mp4`.
+Subtitles for them are in `voice/*.srt`.
+
+## Narration (voice)
+
+- Voice: Kokoro-82M (Apache-2.0), ONNX version `kokoro-v1.0.onnx` + `voices-v1.0.bin` from
+  github.com/thewh1teagle/kokoro-onnx (release model-files-v1.0), run on the CPU (4 threads) through
+  `kokoro-onnx` 0.6.1 in its own venv `/home/minura/Himeth/anim_tools/tts`. Voice `am_michael` (US male), speed 1.05.
+- Script: `narration.json`. Each line has `at` (the second in the silent clip where it should start) and `text`.
+  This short version fits the current clips (every scene stops speaking 0.4 s before its clip ends, so nothing
+  overlaps across the 0.6 s crossfades). `narration_long.json` is the fuller ~2-minute script, kept for when the
+  clips are made longer.
+- Re-make after editing the script (only changed lines are re-spoken; ~10 s if nothing changed, ~1.5 min from
+  scratch): `bash slides_anim/voice_all.sh`. If a scene is too long it stops and says by how many seconds.
+  The silent videos are never changed.
+- `voice/timeline.json` lists when each line is spoken; `voice/*.wav` are the narration tracks.
+
 ## What is real and what is illustration
 
 - Real (from our code or logs): block counts and order (`net/model.py`, `patches/shaped_bands.py`), 31.1M

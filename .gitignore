@@ -175,5 +175,6 @@ runs/
 # Paper drafts (kept on qbits only, not pushed)
 paper/
 
-# slide animation renders (re-make with slides_anim/render_all.sh)
+# slide animation renders and narration audio (re-make with slides_anim/render_all.sh, voice_all.sh)
 slides_anim/out/
+slides_anim/voice/
