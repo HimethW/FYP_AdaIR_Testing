@@ -1052,6 +1052,11 @@ numbers; about 2 weeks available. Run on qbits (user; ~5-6 days vs ~10-11 on Elg
   Final mix a 0.8135. The watcher started the lengthened chain at 13:43:22 (stage 2, epochs 121-200, 256-px crops,
   mix a 0.8135, lr 1e-4); 3.2 img/s, 13.6 GB, so ~66 min per epoch + a test and a search every 5 epochs: stage 2
   ends ~Dec 14 00:00, stage 3 ~Dec 18 morning, final x8 ~Dec 18 evening (unchanged).
+- 2026-12-10 22:15: stage 2 tests so far (results.md A32): 28.69 (ep 125), 28.77 (ep 130), 28.84 (ep 135),
+  **28.93 / 0.8840 (ep 140)**, +0.60 over stage 1's end; now above AdaIR (M2IR), OneRestore and EvoIR, 0.12 under
+  MoCE-IR-S and 1.61 under BioIR-B. Largest gains on the haze classes (haze +1.81, haze+snow +1.19, haze+rain
+  +1.06 since ep 120). Mix searches kept a = 0.8135, 0.9007, 0.7103, 0.6226. Step 9500/31360 at 22:05, 3.4 img/s,
+  13.6 GB; stage 2 still ends ~Dec 14. Disk: 12 GB free on /home (each kept epoch is 250 MB).
 
 ### Slide animations of the teacher (2026-12-09, for the mid-evaluation)
 - Watched the student video (23 s, 1038×588, 30 fps): a three.js page screen-recorded while orbiting by hand. Dark navy

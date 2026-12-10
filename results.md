@@ -977,3 +977,25 @@ Stage 1 levels off from epoch 100: 28.34 (ep 100), 28.34 (ep 110), **28.33 / 0.8
 rain -0.91, haze+rain -2.42, low+haze -0.56, low+rain -0.52, snow -1.53, low+snow -0.71, haze+snow -2.05,
 low+haze+rain -0.31, low+haze+snow -0.51 (mean -1.19). Haze classes stay the gap, as in the 6-class run before
 its larger-crop stages.
+
+### A32. CDD-11, all 11 classes, BandIR from scratch: stage 2 (runs/cdd11_s256, 256-px crops, started 2026-12-09 13:43, running)
+
+Epochs 121-200 on 256-px crops from stage 1's last weights (lr 1e-4 cosine to 1e-6, batch 1 x 32 accumulation,
+mix search every 5 epochs). Same test as A31 (11 x 200 images, OneRestore protocol, 512-px tiles, EMA, TF32),
+PSNR / SSIM:
+
+| model | low | haze | rain | haze+rain | low+haze | low+rain | snow | low+snow | haze+snow | low+haze+rain | low+haze+snow | **mean (11)** |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ours, epoch 120 (end of stage 1) | 26.64 / 0.8309 | 31.66 / 0.9888 | 33.57 / 0.9658 | 29.22 / 0.9590 | 25.55 / 0.8222 | 25.65 / 0.8021 | 34.73 / 0.9749 | 25.30 / 0.7945 | 29.55 / 0.9651 | 24.91 / 0.7910 | 24.83 / 0.7897 | **28.33 / 0.8804** |
+| ours, epoch 125 | 26.65 / 0.8304 | 32.90 / 0.9905 | 33.61 / 0.9659 | 29.87 / 0.9611 | 25.83 / 0.8265 | 25.69 / 0.8029 | 35.01 / 0.9754 | 25.45 / 0.7970 | 30.39 / 0.9671 | 25.13 / 0.7958 | 25.08 / 0.7953 | **28.69 / 0.8825** |
+| ours, epoch 130 | 26.73 / 0.8309 | 33.06 / 0.9903 | 33.70 / 0.9663 | 30.02 / 0.9612 | 25.93 / 0.8270 | 25.76 / 0.8038 | 35.10 / 0.9761 | 25.48 / 0.7969 | 30.34 / 0.9673 | 25.23 / 0.7967 | 25.14 / 0.7956 | **28.77 / 0.8829** |
+| ours, epoch 135 | 26.80 / 0.8312 | 33.10 / 0.9904 | 33.62 / 0.9664 | 30.11 / 0.9617 | 25.98 / 0.8271 | 25.85 / 0.8043 | 35.05 / 0.9757 | 25.60 / 0.7978 | 30.66 / 0.9680 | 25.28 / 0.7965 | 25.19 / 0.7953 | **28.84 / 0.8831** |
+| ours, epoch 140 | 26.82 / 0.8323 | 33.47 / 0.9910 | 33.68 / 0.9669 | 30.28 / 0.9624 | 26.04 / 0.8280 | 25.90 / 0.8055 | 35.08 / 0.9759 | 25.64 / 0.7995 | 30.74 / 0.9684 | 25.32 / 0.7973 | 25.23 / 0.7964 | **28.93 / 0.8840** |
+| BioIR (its repo's CDD.xlsx, likely the small model) | 27.14 / 0.8338 | 34.77 / 0.9922 | 34.48 / 0.9696 | 31.64 / 0.9676 | 26.11 / 0.8297 | 26.17 / 0.8088 | 36.26 / 0.9792 | 26.01 / 0.8035 | 31.60 / 0.9721 | 25.22 / 0.7992 | 25.34 / 0.8015 | **29.52 / 0.8870** |
+
+Mix weight a (L1 share) kept by the searches: 0.8135 (ep 125), 0.9007 (ep 130), 0.7103 (ep 135), 0.6226 (ep 140).
+Best so far: **epoch 140, 28.93 / 0.8840** (+0.60 over the end of stage 1). Vs published 11-type means: +0.53 vs AdaIR
+(M2IR), +0.46 vs OneRestore, +0.05 vs EvoIR, -0.12 vs MoCE-IR-S, -1.61 vs BioIR-B. Vs the repo's BioIR per class:
+low -0.32, haze -1.30, rain -0.80, haze+rain -1.36, low+haze -0.07, low+rain -0.27, snow -1.18, low+snow -0.37,
+haze+snow -0.86, low+haze+rain +0.10, low+haze+snow -0.11 (mean -0.59). The haze gap shrank from -3.11 to -1.30
+and haze+rain from -2.42 to -1.36 in 20 epochs of 256-px crops.
