@@ -1057,6 +1057,10 @@ numbers; about 2 weeks available. Run on qbits (user; ~5-6 days vs ~10-11 on Elg
   MoCE-IR-S and 1.61 under BioIR-B. Largest gains on the haze classes (haze +1.81, haze+snow +1.19, haze+rain
   +1.06 since ep 120). Mix searches kept a = 0.8135, 0.9007, 0.7103, 0.6226. Step 9500/31360 at 22:05, 3.4 img/s,
   13.6 GB; stage 2 still ends ~Dec 14. Disk: 12 GB free on /home (each kept epoch is 250 MB).
+- 2026-12-11 18:45: stage 2 tests: 28.78 (ep 145, a dip in rain and snow only), 29.05 (ep 150), **29.16 / 0.8850
+  (ep 155)**; now above MoCE-IR-S too (+0.11), 0.36 under the repo's BioIR and 1.38 under BioIR-B. Mix searches kept
+  a = 0.8100, 0.8132, 0.8132. Step 15400/31360 at 18:32, lr 5.35e-5, 3.0 img/s; stage 2 still ends ~Dec 14.
+  Disk: 11 GB free on /home.
 
 ### Slide animations of the teacher (2026-12-09, for the mid-evaluation)
 - Watched the student video (23 s, 1038×588, 30 fps): a three.js page screen-recorded while orbiting by hand. Dark navy

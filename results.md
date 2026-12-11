@@ -991,11 +991,22 @@ PSNR / SSIM:
 | ours, epoch 130 | 26.73 / 0.8309 | 33.06 / 0.9903 | 33.70 / 0.9663 | 30.02 / 0.9612 | 25.93 / 0.8270 | 25.76 / 0.8038 | 35.10 / 0.9761 | 25.48 / 0.7969 | 30.34 / 0.9673 | 25.23 / 0.7967 | 25.14 / 0.7956 | **28.77 / 0.8829** |
 | ours, epoch 135 | 26.80 / 0.8312 | 33.10 / 0.9904 | 33.62 / 0.9664 | 30.11 / 0.9617 | 25.98 / 0.8271 | 25.85 / 0.8043 | 35.05 / 0.9757 | 25.60 / 0.7978 | 30.66 / 0.9680 | 25.28 / 0.7965 | 25.19 / 0.7953 | **28.84 / 0.8831** |
 | ours, epoch 140 | 26.82 / 0.8323 | 33.47 / 0.9910 | 33.68 / 0.9669 | 30.28 / 0.9624 | 26.04 / 0.8280 | 25.90 / 0.8055 | 35.08 / 0.9759 | 25.64 / 0.7995 | 30.74 / 0.9684 | 25.32 / 0.7973 | 25.23 / 0.7964 | **28.93 / 0.8840** |
+| ours, epoch 145 | 26.82 / 0.8317 | 33.40 / 0.9902 | 33.02 / 0.9654 | 30.22 / 0.9619 | 26.12 / 0.8286 | 25.88 / 0.8060 | 34.15 / 0.9749 | 25.66 / 0.7999 | 30.62 / 0.9679 | 25.39 / 0.7990 | 25.33 / 0.7978 | **28.78 / 0.8839** |
+| ours, epoch 150 | 26.92 / 0.8325 | 33.71 / 0.9911 | 33.66 / 0.9667 | 30.47 / 0.9632 | 26.19 / 0.8283 | 25.97 / 0.8061 | 35.18 / 0.9766 | 25.73 / 0.8000 | 30.89 / 0.9690 | 25.44 / 0.7983 | 25.39 / 0.7981 | **29.05 / 0.8845** |
+| ours, epoch 155 | 26.97 / 0.8327 | 33.99 / 0.9916 | 33.83 / 0.9676 | 30.61 / 0.9641 | 26.24 / 0.8280 | 26.01 / 0.8062 | 35.42 / 0.9770 | 25.81 / 0.8008 | 31.00 / 0.9694 | 25.46 / 0.7988 | 25.44 / 0.7989 | **29.16 / 0.8850** |
 | BioIR (its repo's CDD.xlsx, likely the small model) | 27.14 / 0.8338 | 34.77 / 0.9922 | 34.48 / 0.9696 | 31.64 / 0.9676 | 26.11 / 0.8297 | 26.17 / 0.8088 | 36.26 / 0.9792 | 26.01 / 0.8035 | 31.60 / 0.9721 | 25.22 / 0.7992 | 25.34 / 0.8015 | **29.52 / 0.8870** |
 
-Mix weight a (L1 share) kept by the searches: 0.8135 (ep 125), 0.9007 (ep 130), 0.7103 (ep 135), 0.6226 (ep 140).
-Best so far: **epoch 140, 28.93 / 0.8840** (+0.60 over the end of stage 1). Vs published 11-type means: +0.53 vs AdaIR
+Mix weight a (L1 share) kept by the searches: 0.8135 (ep 125), 0.9007 (ep 130), 0.7103 (ep 135), 0.6226 (ep 140),
+0.8100 (ep 145), 0.8132 (ep 150), 0.8132 (ep 155).
+At epoch 140: 28.93 / 0.8840 (+0.60 over the end of stage 1). Vs published 11-type means: +0.53 vs AdaIR
 (M2IR), +0.46 vs OneRestore, +0.05 vs EvoIR, -0.12 vs MoCE-IR-S, -1.61 vs BioIR-B. Vs the repo's BioIR per class:
 low -0.32, haze -1.30, rain -0.80, haze+rain -1.36, low+haze -0.07, low+rain -0.27, snow -1.18, low+snow -0.37,
 haze+snow -0.86, low+haze+rain +0.10, low+haze+snow -0.11 (mean -0.59). The haze gap shrank from -3.11 to -1.30
 and haze+rain from -2.42 to -1.36 in 20 epochs of 256-px crops.
+Epoch 145 dipped to 28.78 (rain -0.66, snow -0.93 vs epoch 140; other classes level), then it recovered.
+Best so far: **epoch 155, 29.16 / 0.8850** (+0.83 over the end of stage 1). Vs published 11-type means: +0.76 vs
+AdaIR (M2IR), +0.69 vs OneRestore, +0.28 vs EvoIR, +0.11 vs MoCE-IR-S, -1.38 vs BioIR-B. Vs the repo's BioIR per
+class: low -0.17, haze -0.78, rain -0.65, haze+rain -1.03, low+haze +0.13, low+rain -0.16, snow -0.84,
+low+snow -0.20, haze+snow -0.60, low+haze+rain +0.24, low+haze+snow +0.10 (mean -0.36). On the six classes with
+published per-class numbers, epoch 155 averages 29.61 (OneRestore 28.96, EvoIR 29.17, MoCE-IR-S 29.44); vs EvoIR:
+low -0.09, haze +1.75, rain -0.20, haze+rain +0.85, low+haze +0.32, low+rain -0.01.
