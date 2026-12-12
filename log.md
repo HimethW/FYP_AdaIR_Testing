@@ -1061,6 +1061,13 @@ numbers; about 2 weeks available. Run on qbits (user; ~5-6 days vs ~10-11 on Elg
   (ep 155)**; now above MoCE-IR-S too (+0.11), 0.36 under the repo's BioIR and 1.38 under BioIR-B. Mix searches kept
   a = 0.8100, 0.8132, 0.8132. Step 15400/31360 at 18:32, lr 5.35e-5, 3.0 img/s; stage 2 still ends ~Dec 14.
   Disk: 11 GB free on /home.
+- 2026-12-12 16:50: stage 2 tests 29.22 (ep 160), 29.24 (165), 29.25 (170), **29.29 / 0.8859 (175)**; gains slowing as
+  the lr falls. 0.23 under the repo's BioIR (ahead on low+haze, low+rain, low+haze+rain, low+haze+snow), 1.25 under
+  BioIR-B. Mix searches kept a = 0.8132, 0.9303, 1.0000. Step 21600/31360, lr 2.37e-5, 3.2 img/s; stage 2 now ends
+  ~Dec 13 23:00. **Disk: 8.8 GB free** (11 GB a day earlier: ~1.0 GB ours, ~1.2 GB other users of the shared
+  /home). The rest of the run needs ~3.3 GB; at the current outside rate the disk could fill around Dec 17 during
+  stage 3. Saves are atomic (tmp + rename), so a full disk stops the run without breaking last.pt. Asked the user
+  before deleting anything (candidates: s128 epochs 010-090, ~2.1 GB; s256 epochs 125-150, ~1.5 GB).
 
 ### Slide animations of the teacher (2026-12-09, for the mid-evaluation)
 - Watched the student video (23 s, 1038×588, 30 fps): a three.js page screen-recorded while orbiting by hand. Dark navy
