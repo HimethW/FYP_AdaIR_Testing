@@ -1068,6 +1068,15 @@ numbers; about 2 weeks available. Run on qbits (user; ~5-6 days vs ~10-11 on Elg
   /home). The rest of the run needs ~3.3 GB; at the current outside rate the disk could fill around Dec 17 during
   stage 3. Saves are atomic (tmp + rename), so a full disk stops the run without breaking last.pt. Asked the user
   before deleting anything (candidates: s128 epochs 010-090, ~2.1 GB; s256 epochs 125-150, ~1.5 GB).
+- 2026-12-12 (user's OK: "delete unwanted epochs if they are no longer needed for sure, but keep a log of the
+  results"): deleted 15 superseded epoch weights, 250 MB each, 3.75 GB in all; free space on /home 8.8 -> 13 GB.
+  Before deleting, checked that the chain's final step (best mean over `runs/cdd11_s*/test/epoch_*.json`) picks
+  epoch 175 (29.29), whose weights are kept. The per-epoch test JSONs stay in `runs/*/test/`, and the full
+  per-class tables are in results.md A31 / A32. Deleted (epoch: 11-class mean PSNR):
+  - `runs/cdd11_s128/epochs/`: 010 (23.91), 020 (25.40), 030 (26.17), 040 (26.76), 050 (27.18), 060 (27.51),
+    070 (27.88), 080 (28.10), 090 (28.22). Kept: 100, 110, 120, last.pt.
+  - `runs/cdd11_s256/epochs/`: 125 (28.69), 130 (28.77), 135 (28.84), 140 (28.93), 145 (28.78), 150 (29.05).
+    Kept: 155-175 and last.pt.
 
 ### Slide animations of the teacher (2026-12-09, for the mid-evaluation)
 - Watched the student video (23 s, 1038×588, 30 fps): a three.js page screen-recorded while orbiting by hand. Dark navy

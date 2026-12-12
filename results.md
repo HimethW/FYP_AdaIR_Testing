@@ -977,6 +977,7 @@ Stage 1 levels off from epoch 100: 28.34 (ep 100), 28.34 (ep 110), **28.33 / 0.8
 rain -0.91, haze+rain -2.42, low+haze -0.56, low+rain -0.52, snow -1.53, low+snow -0.71, haze+snow -2.05,
 low+haze+rain -0.31, low+haze+snow -0.51 (mean -1.19). Haze classes stay the gap, as in the 6-class run before
 its larger-crop stages.
+Weights for epochs 10-90 were deleted on 2026-12-12 to free disk (log.md); the numbers above and the test JSONs stay.
 
 ### A32. CDD-11, all 11 classes, BandIR from scratch: stage 2 (runs/cdd11_s256, 256-px crops, started 2026-12-09 13:43, running)
 
@@ -1019,3 +1020,4 @@ epochs as the lr falls (2.4e-5 at ep 175). Epoch 175 vs published 11-type means:
 OneRestore, +0.41 vs EvoIR, +0.24 vs MoCE-IR-S, -1.25 vs BioIR-B. Vs the repo's BioIR per class: low -0.03,
 haze -0.49, rain -0.70, haze+rain -0.87, low+haze +0.31, low+rain +0.03, snow -1.01, low+snow -0.03,
 haze+snow -0.43, low+haze+rain +0.42, low+haze+snow +0.29 (mean -0.23).
+Weights for epochs 125-150 were deleted on 2026-12-12 to free disk (log.md); the numbers above and the test JSONs stay.
