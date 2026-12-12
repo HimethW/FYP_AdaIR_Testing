@@ -1077,6 +1077,10 @@ numbers; about 2 weeks available. Run on qbits (user; ~5-6 days vs ~10-11 on Elg
     070 (27.88), 080 (28.10), 090 (28.22). Kept: 100, 110, 120, last.pt.
   - `runs/cdd11_s256/epochs/`: 125 (28.69), 130 (28.77), 135 (28.84), 140 (28.93), 145 (28.78), 150 (29.05).
     Kept: 155-175 and last.pt.
+- 2026-12-12 18:45: BioIR model size (user asked). The paper PDF (OpenReview) sits behind a browser check, and the
+  README has no sizes, so I counted it from the official `BioIR_arch.py` and the CDD configs with my own script
+  (their code was read, not run): BioIR-B 7.28 M, the small BioIR 1.32 M; ours 31.13 M. A LoViF 2026 challenge
+  report lists a BioIR-based entry at 15.86 M; that is a challenge variant, not the paper's CDD model.
 
 ### Slide animations of the teacher (2026-12-09, for the mid-evaluation)
 - Watched the student video (23 s, 1038×588, 30 fps): a three.js page screen-recorded while orbiting by hand. Dark navy

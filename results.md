@@ -1021,3 +1021,7 @@ OneRestore, +0.41 vs EvoIR, +0.24 vs MoCE-IR-S, -1.25 vs BioIR-B. Vs the repo's 
 haze -0.49, rain -0.70, haze+rain -0.87, low+haze +0.31, low+rain +0.03, snow -1.01, low+snow -0.03,
 haze+snow -0.43, low+haze+rain +0.42, low+haze+snow +0.29 (mean -0.23).
 Weights for epochs 125-150 were deleted on 2026-12-12 to free disk (log.md); the numbers above and the test JSONs stay.
+Model size (2026-12-12): BioIR-B (repo `options/CDD-Base.yml`: dim 48, blocks 3/3/6, 4 refinement blocks, FFN x3)
+**7.28 M** parameters; the small BioIR (`options/CDD.yml`: dim 32, blocks 1/1/2) **1.32 M**. Counted layer by layer from
+the official `Single_Composite/basicsr/models/archs/BioIR_arch.py`, not run; the paper's own table was not reachable.
+Ours (BandIR) 31.13 M; AdaIR 28.78 M (ARCHITECTURE.md).
