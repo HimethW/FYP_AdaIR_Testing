@@ -977,7 +977,7 @@ Stage 1 levels off from epoch 100: 28.34 (ep 100), 28.34 (ep 110), **28.33 / 0.8
 rain -0.91, haze+rain -2.42, low+haze -0.56, low+rain -0.52, snow -1.53, low+snow -0.71, haze+snow -2.05,
 low+haze+rain -0.31, low+haze+snow -0.51 (mean -1.19). Haze classes stay the gap, as in the 6-class run before
 its larger-crop stages.
-Weights for epochs 10-90 were deleted on 2026-12-12 to free disk (log.md); the numbers above and the test JSONs stay.
+Weights for epochs 10-90 were deleted on 2026-12-12 and 100-110 on 2026-12-13 to free disk (log.md); the numbers above and the test JSONs stay.
 
 ### A32. CDD-11, all 11 classes, BandIR from scratch: stage 2 (runs/cdd11_s256, 256-px crops, started 2026-12-09 13:43, running)
 
@@ -1005,7 +1005,7 @@ PSNR / SSIM:
 | BioIR (its repo's CDD.xlsx, likely the small model) | 27.14 / 0.8338 | 34.77 / 0.9922 | 34.48 / 0.9696 | 31.64 / 0.9676 | 26.11 / 0.8297 | 26.17 / 0.8088 | 36.26 / 0.9792 | 26.01 / 0.8035 | 31.60 / 0.9721 | 25.22 / 0.7992 | 25.34 / 0.8015 | **29.52 / 0.8870** |
 
 Mix weight a (L1 share) kept by the searches: 0.8135 (ep 125), 0.9007 (ep 130), 0.7103 (ep 135), 0.6226 (ep 140),
-0.8100 (ep 145), 0.8132 (ep 150), 0.8132 (ep 155), 0.8132 (ep 160), 0.9303 (ep 165), 1.0000 (ep 170), 1.0000 (ep 180), 1.0000 (ep 185).
+0.8100 (ep 145), 0.8132 (ep 150), 0.8132 (ep 155), 0.8132 (ep 160), 0.9303 (ep 165), 1.0000 (ep 170), 1.0000 (ep 180), 1.0000 (ep 185), 0.9145 (ep 190).
 At epoch 140: 28.93 / 0.8840 (+0.60 over the end of stage 1). Vs published 11-type means: +0.53 vs AdaIR
 (M2IR), +0.46 vs OneRestore, +0.05 vs EvoIR, -0.12 vs MoCE-IR-S, -1.61 vs BioIR-B. Vs the repo's BioIR per class:
 low -0.32, haze -1.30, rain -0.80, haze+rain -1.36, low+haze -0.07, low+rain -0.27, snow -1.18, low+snow -0.37,
@@ -1023,7 +1023,7 @@ epochs as the lr falls (2.4e-5 at ep 175). Epoch 175 vs published 11-type means:
 OneRestore, +0.41 vs EvoIR, +0.24 vs MoCE-IR-S, -1.25 vs BioIR-B. Vs the repo's BioIR per class: low -0.03,
 haze -0.49, rain -0.70, haze+rain -0.87, low+haze +0.31, low+rain +0.03, snow -1.01, low+snow -0.03,
 haze+snow -0.43, low+haze+rain +0.42, low+haze+snow +0.29 (mean -0.23).
-Weights for epochs 125-150 were deleted on 2026-12-12 to free disk (log.md); the numbers above and the test JSONs stay.
+Weights for epochs 125-150 were deleted on 2026-12-12 and 155-180 on 2026-12-13 to free disk (log.md); the numbers above and the test JSONs stay.
 Model size (2026-12-12): BioIR-B (repo `options/CDD-Base.yml`: dim 48, blocks 3/3/6, 4 refinement blocks, FFN x3)
 **7.28 M** parameters; the small BioIR (`options/CDD.yml`: dim 32, blocks 1/1/2) **1.32 M**. Counted layer by layer from
 the official `Single_Composite/basicsr/models/archs/BioIR_arch.py`, not run; the paper's own table was not reachable.

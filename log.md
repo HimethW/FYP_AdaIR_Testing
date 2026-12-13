@@ -1106,6 +1106,22 @@ numbers; about 2 weeks available. Run on qbits (user; ~5-6 days vs ~10-11 on Elg
   in fp32 on the RTX 5000 (qbits' 4080 SUPER does 1.56 s per image while also training). Estimate on one GPU: tile
   check ~16:50 IST, full plain test ~3 h (to ~19:50 IST), x8 ~24 h (to ~Dec 14 20:00 IST). Note: eval.out shows a
   setting's line late because grep buffers into the file; the JSON is written after each setting.
+- 2026-12-13 16:00: user: "yes use gpu2 too" (Elgin GPU2 had become idle). Stopped only the wrapper bash of
+  eval_ep190.sh (its held-out run, PID 2477129, kept going on GPU1) and started `runs/cdd11_eval_ep190/eval_ep190_v2.sh`:
+  tile720 held-out on GPU2 in parallel (GPU1's run is stopped once tile640 is saved), then with the chosen tile
+  GPU1 = x8 on low / haze / rain / haze_rain / low_haze / low_rain, GPU2 = plain on all 11 then x8 on snow /
+  low_snow / haze_snow / low_haze_rain / low_haze_snow, merged into test_ep190_tile<T>.json. Expected: tile choice
+  ~16:30 IST, plain ~19:30 IST, x8 done ~06:30-07:00 IST Dec 14 (was ~20:00 Dec 14 on one GPU).
+- 2026-12-13 16:28: held-out tile check of epoch 190 (20 held-out scenes x 11 classes, fp32): tile384 29.019,
+  tile512 29.548, tile640 29.463, **tile720 29.608 -> chosen**. The per-class picture is mixed: haze is best at
+  512 (36.30 vs 35.30 at 720), the low-light mixes at 720 (low+haze 25.26 -> 25.93, low+haze+rain 25.20 -> 25.76,
+  low+haze+snow 25.04 -> 25.66). Full test with 720-px tiles started on both GPUs.
+- 2026-12-13 18:00: training at step 28100/31360 (epoch 192), lr 3.7e-6, 3.1 img/s, ETA 9.2 h + 2 tests: stage 2
+  ends ~Dec 14 04:30-05:00, then stage 3 starts. Epoch-190 mix search kept a = 0.9145. Disk 10 GB free -> deleted
+  8 superseded epoch weights (user's standing OK, 2026-12-12; results in results.md A31 / A32, test JSONs kept):
+  runs/cdd11_s128/epochs/epoch_100.pt, epoch_110.pt (28.34 / 28.34) and runs/cdd11_s256/epochs/epoch_155 ... 180.pt
+  (29.16-29.34), all below epochs 185 / 190 (29.37 / 29.38), so none can be the final pick. Kept: s128 epoch_120 +
+  last.pt, s256 epoch_185, epoch_190 + last.pt. Disk 10 -> 12 GB free.
 
 ### Slide animations of the teacher (2026-12-09, for the mid-evaluation)
 - Watched the student video (23 s, 1038×588, 30 fps): a three.js page screen-recorded while orbiting by hand. Dark navy
