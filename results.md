@@ -999,10 +999,12 @@ PSNR / SSIM:
 | ours, epoch 165 | 27.05 / 0.8335 | 34.04 / 0.9918 | 33.88 / 0.9678 | 30.77 / 0.9643 | 26.36 / 0.8290 | 26.13 / 0.8079 | 35.29 / 0.9767 | 25.91 / 0.8021 | 31.09 / 0.9698 | 25.57 / 0.7999 | 25.52 / 0.7993 | **29.24 / 0.8856** |
 | ours, epoch 170 | 27.06 / 0.8337 | 34.02 / 0.9917 | 33.83 / 0.9678 | 30.74 / 0.9642 | 26.39 / 0.8299 | 26.13 / 0.8079 | 35.32 / 0.9768 | 25.93 / 0.8025 | 31.10 / 0.9699 | 25.60 / 0.8001 | 25.59 / 0.8002 | **29.25 / 0.8859** |
 | ours, epoch 175 | 27.11 / 0.8337 | 34.28 / 0.9922 | 33.78 / 0.9673 | 30.77 / 0.9643 | 26.42 / 0.8292 | 26.20 / 0.8083 | 35.25 / 0.9769 | 25.98 / 0.8023 | 31.17 / 0.9701 | 25.64 / 0.7998 | 25.63 / 0.8004 | **29.29 / 0.8859** |
+| ours, epoch 180 | 27.13 / 0.8336 | 34.35 / 0.9922 | 33.89 / 0.9677 | 30.87 / 0.9647 | 26.45 / 0.8289 | 26.19 / 0.8075 | 35.34 / 0.9768 | 25.98 / 0.8010 | 31.27 / 0.9703 | 25.66 / 0.7994 | 25.63 / 0.7992 | **29.34 / 0.8856** |
+| ours, epoch 185 | 27.14 / 0.8338 | 34.39 / 0.9922 | 33.91 / 0.9677 | 30.92 / 0.9647 | 26.47 / 0.8292 | 26.19 / 0.8073 | 35.49 / 0.9770 | 25.99 / 0.8010 | 31.25 / 0.9701 | 25.69 / 0.7994 | 25.69 / 0.7999 | **29.37 / 0.8857** |
 | BioIR (its repo's CDD.xlsx, likely the small model) | 27.14 / 0.8338 | 34.77 / 0.9922 | 34.48 / 0.9696 | 31.64 / 0.9676 | 26.11 / 0.8297 | 26.17 / 0.8088 | 36.26 / 0.9792 | 26.01 / 0.8035 | 31.60 / 0.9721 | 25.22 / 0.7992 | 25.34 / 0.8015 | **29.52 / 0.8870** |
 
 Mix weight a (L1 share) kept by the searches: 0.8135 (ep 125), 0.9007 (ep 130), 0.7103 (ep 135), 0.6226 (ep 140),
-0.8100 (ep 145), 0.8132 (ep 150), 0.8132 (ep 155), 0.8132 (ep 160), 0.9303 (ep 165), 1.0000 (ep 170).
+0.8100 (ep 145), 0.8132 (ep 150), 0.8132 (ep 155), 0.8132 (ep 160), 0.9303 (ep 165), 1.0000 (ep 170), 1.0000 (ep 180), 1.0000 (ep 185).
 At epoch 140: 28.93 / 0.8840 (+0.60 over the end of stage 1). Vs published 11-type means: +0.53 vs AdaIR
 (M2IR), +0.46 vs OneRestore, +0.05 vs EvoIR, -0.12 vs MoCE-IR-S, -1.61 vs BioIR-B. Vs the repo's BioIR per class:
 low -0.32, haze -1.30, rain -0.80, haze+rain -1.36, low+haze -0.07, low+rain -0.27, snow -1.18, low+snow -0.37,
@@ -1025,3 +1027,11 @@ Model size (2026-12-12): BioIR-B (repo `options/CDD-Base.yml`: dim 48, blocks 3/
 **7.28 M** parameters; the small BioIR (`options/CDD.yml`: dim 32, blocks 1/1/2) **1.32 M**. Counted layer by layer from
 the official `Single_Composite/basicsr/models/archs/BioIR_arch.py`, not run; the paper's own table was not reachable.
 Ours (BandIR) 31.13 M; AdaIR 28.78 M (ARCHITECTURE.md).
+The all-in-one BioIR (repo `All_in_One/net/model.py`, built with its defaults in `train_eval.py`: dim 48, blocks 6/6/14)
+is **15.85 M** by the same count, matching the ~16 M in our paper's deployment study and 15.86 M in the LoViF 2026 report.
+So the 16 M BioIR on the phones and the 7.28 M BioIR-B on CDD-11 are different configurations of the same design.
+Epochs 180-185 (training paused 3 h by another GPU user at step 23584, epoch 180, and resumed from last.pt; see
+log.md): 29.34 / 0.8856 (ep 180), **29.37 / 0.8857 (ep 185, best so far)**. Epoch 185 vs published 11-type means:
++0.97 vs AdaIR (M2IR), +0.90 vs OneRestore, +0.49 vs EvoIR, +0.32 vs MoCE-IR-S, -1.17 vs BioIR-B. Vs the repo's BioIR
+per class: low 0.00, haze -0.38, rain -0.57, haze+rain -0.72, low+haze +0.36, low+rain +0.02, snow -0.77,
+low+snow -0.02, haze+snow -0.35, low+haze+rain +0.47, low+haze+snow +0.35 (mean -0.15).

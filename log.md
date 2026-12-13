@@ -1081,6 +1081,16 @@ numbers; about 2 weeks available. Run on qbits (user; ~5-6 days vs ~10-11 on Elg
   README has no sizes, so I counted it from the official `BioIR_arch.py` and the CDD configs with my own script
   (their code was read, not run): BioIR-B 7.28 M, the small BioIR 1.32 M; ours 31.13 M. A LoViF 2026 challenge
   report lists a BioIR-based entry at 15.86 M; that is a challenge variant, not the paper's CDD model.
+  Correction 2026-12-13: the 15.86 M is the repo's all-in-one BioIR (`All_in_One/net/model.py` defaults: dim 48,
+  blocks 6/6/14), 15.85 M by my count; that is the BioIR in our paper's phone study (~16 M). BioIR-B on CDD-11 is
+  a smaller configuration of the same design (7.28 M).
+- 2026-12-12 23:41 to 2026-12-13 02:41: **training paused for 3 h** by another GPU user (the log line says "paused
+  by Minura for 3 h"). It got SIGTERM right after the epoch-180 mix search, saved `runs/cdd11_s256/last.pt` at step
+  23584 and stopped. A launcher re-ran `scripts/run_cdd11_scratch.sh` at 02:41 (new chain bash PID 860327, python
+  896302), which resumed stage 2 from last.pt at step 23584 (epoch 181), so no training was lost. Cost: 3 h.
+- 2026-12-13 13:25: stage 2 tests 29.34 / 0.8856 (ep 180), **29.37 / 0.8857 (ep 185)**; 0.15 under the repo's BioIR,
+  1.17 under BioIR-B. Mix searches kept a = 1.0000 (ep 180, 185). Step 26900/31360, lr 6.1e-6; stage 2 now ends
+  ~Dec 14 05:00, stage 3 ~Dec 18-19, final test ~Dec 19. Disk 12 GB free.
 
 ### Slide animations of the teacher (2026-12-09, for the mid-evaluation)
 - Watched the student video (23 s, 1038×588, 30 fps): a three.js page screen-recorded while orbiting by hand. Dark navy
