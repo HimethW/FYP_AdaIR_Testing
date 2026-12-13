@@ -1001,6 +1001,7 @@ PSNR / SSIM:
 | ours, epoch 175 | 27.11 / 0.8337 | 34.28 / 0.9922 | 33.78 / 0.9673 | 30.77 / 0.9643 | 26.42 / 0.8292 | 26.20 / 0.8083 | 35.25 / 0.9769 | 25.98 / 0.8023 | 31.17 / 0.9701 | 25.64 / 0.7998 | 25.63 / 0.8004 | **29.29 / 0.8859** |
 | ours, epoch 180 | 27.13 / 0.8336 | 34.35 / 0.9922 | 33.89 / 0.9677 | 30.87 / 0.9647 | 26.45 / 0.8289 | 26.19 / 0.8075 | 35.34 / 0.9768 | 25.98 / 0.8010 | 31.27 / 0.9703 | 25.66 / 0.7994 | 25.63 / 0.7992 | **29.34 / 0.8856** |
 | ours, epoch 185 | 27.14 / 0.8338 | 34.39 / 0.9922 | 33.91 / 0.9677 | 30.92 / 0.9647 | 26.47 / 0.8292 | 26.19 / 0.8073 | 35.49 / 0.9770 | 25.99 / 0.8010 | 31.25 / 0.9701 | 25.69 / 0.7994 | 25.69 / 0.7999 | **29.37 / 0.8857** |
+| ours, epoch 190 | 27.16 / 0.8339 | 34.39 / 0.9921 | 33.90 / 0.9677 | 30.90 / 0.9647 | 26.47 / 0.8286 | 26.18 / 0.8064 | 35.52 / 0.9770 | 25.99 / 0.8002 | 31.33 / 0.9704 | 25.71 / 0.7994 | 25.68 / 0.7992 | **29.38 / 0.8854** |
 | BioIR (its repo's CDD.xlsx, likely the small model) | 27.14 / 0.8338 | 34.77 / 0.9922 | 34.48 / 0.9696 | 31.64 / 0.9676 | 26.11 / 0.8297 | 26.17 / 0.8088 | 36.26 / 0.9792 | 26.01 / 0.8035 | 31.60 / 0.9721 | 25.22 / 0.7992 | 25.34 / 0.8015 | **29.52 / 0.8870** |
 
 Mix weight a (L1 share) kept by the searches: 0.8135 (ep 125), 0.9007 (ep 130), 0.7103 (ep 135), 0.6226 (ep 140),
@@ -1035,3 +1036,8 @@ log.md): 29.34 / 0.8856 (ep 180), **29.37 / 0.8857 (ep 185, best so far)**. Epoc
 +0.97 vs AdaIR (M2IR), +0.90 vs OneRestore, +0.49 vs EvoIR, +0.32 vs MoCE-IR-S, -1.17 vs BioIR-B. Vs the repo's BioIR
 per class: low 0.00, haze -0.38, rain -0.57, haze+rain -0.72, low+haze +0.36, low+rain +0.02, snow -0.77,
 low+snow -0.02, haze+snow -0.35, low+haze+rain +0.47, low+haze+snow +0.35 (mean -0.15).
+Epoch 190 (test 2026-12-13 15:52): **29.38 / 0.8854, best so far by PSNR** (+0.01 over epoch 185; SSIM -0.0003).
+Vs published 11-type means: +0.98 vs AdaIR (M2IR), +0.91 vs OneRestore, +0.50 vs EvoIR, +0.33 vs MoCE-IR-S, -1.16 vs
+BioIR-B. Vs the repo's BioIR per class: low +0.02, haze -0.38, rain -0.58, haze+rain -0.74, low+haze +0.36,
+low+rain +0.01, snow -0.74, low+snow -0.02, haze+snow -0.27, low+haze+rain +0.49, low+haze+snow +0.34 (mean -0.14).
+A full evaluation of this checkpoint (held-out tile choice, then the full test plain and x8) runs on Elgin (log.md).

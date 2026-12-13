@@ -1091,6 +1091,21 @@ numbers; about 2 weeks available. Run on qbits (user; ~5-6 days vs ~10-11 on Elg
 - 2026-12-13 13:25: stage 2 tests 29.34 / 0.8856 (ep 180), **29.37 / 0.8857 (ep 185)**; 0.15 under the repo's BioIR,
   1.17 under BioIR-B. Mix searches kept a = 1.0000 (ep 180, 185). Step 26900/31360, lr 6.1e-6; stage 2 now ends
   ~Dec 14 05:00, stage 3 ~Dec 18-19, final test ~Dec 19. Disk 12 GB free.
+- 2026-12-13 15:35: **full evaluation of the current checkpoint on Elgin** (user: "do a full eval on the current
+  checkpoint ... use the elgin server gpu as to not disturb the training"). Checkpoint: epoch 190
+  (`runs/cdd11_s256/epochs/epoch_190.pt`, EMA, sha256 d20fff0d3f6ab56e..., saved 14:54). qbits reaches Elgin directly
+  again (ssh host `elgin`). Elgin code fast-forwarded e5e3861 -> 7e7bfc3 (git, clean tree). Copied from qbits at idle
+  I/O priority: the checkpoint, the 480 held-out scenes (40 per class + clear, splits/cdd11_val_scenes.txt) and the
+  CDD-11 test set (3.6 GB, 2,400 images; Elgin had only clear + haze_rain), ~45 s in all. Script
+  `runs/cdd11_eval_ep190/eval_ep190.sh` (Elgin), the same steps as the chain's final step: tile size chosen on 20
+  held-out scenes per class (384 / 512 / 640 / 720), then that tile on the full test, plain and x8. Elgin GPU1
+  (GPU0 has other users' jobs), true fp32 (Turing has no TF32). Started 10:05 UTC (Elgin clock); qbits' own
+  per-epoch test of epoch 190 (TF32, 512 tiles) runs at the same time.
+- 2026-12-13 16:00: qbits' per-epoch test of epoch 190: **29.38 / 0.8854, best so far** (+0.01 over 185; 0.14 under
+  the repo's BioIR). Elgin speed: the first held-out setting (tile384, 220 images) took 18.2 min = ~5.0 s per image
+  in fp32 on the RTX 5000 (qbits' 4080 SUPER does 1.56 s per image while also training). Estimate on one GPU: tile
+  check ~16:50 IST, full plain test ~3 h (to ~19:50 IST), x8 ~24 h (to ~Dec 14 20:00 IST). Note: eval.out shows a
+  setting's line late because grep buffers into the file; the JSON is written after each setting.
 
 ### Slide animations of the teacher (2026-12-09, for the mid-evaluation)
 - Watched the student video (23 s, 1038×588, 30 fps): a three.js page screen-recorded while orbiting by hand. Dark navy
