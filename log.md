@@ -1122,6 +1122,13 @@ numbers; about 2 weeks available. Run on qbits (user; ~5-6 days vs ~10-11 on Elg
   runs/cdd11_s128/epochs/epoch_100.pt, epoch_110.pt (28.34 / 28.34) and runs/cdd11_s256/epochs/epoch_155 ... 180.pt
   (29.16-29.34), all below epochs 185 / 190 (29.37 / 29.38), so none can be the final pick. Kept: s128 epoch_120 +
   last.pt, s256 epoch_185, epoch_190 + last.pt. Disk 10 -> 12 GB free.
+- 2026-12-13 19:04 UTC (Dec 14 00:34 IST): Elgin eval of epoch 190 finished (results.md A33). Plain, 720-px tiles
+  (GPU2): 29.21 / 0.8844, 0.17 under the 512-px per-epoch test (29.38): haze -1.00, haze+snow -0.64. x8 (GPU2's 5
+  classes): +0.05 to +0.27 over plain (mean +0.15). GPU1's x8 part is corrupted: 4 NaN images, 9-37 images per
+  class 4-13 dB below plain. Re-ran GPU1's 10 worst images 3x on GPU1 and GPU2 (Dec 14, ~12 min): identical normal
+  values on both, so it is a transient fault of GPU1 under long load, not the model (cf. GPU1's garbage gradients
+  in the 2026-10-21 DDP test). GPU1 results discarded; the 720 tile choice is suspect (3 of 4 held-out settings ran
+  on GPU1). Avoid Elgin GPU1 for anything whose numbers we keep. JSONs copied to runs/cdd11_eval_ep190/ on qbits.
 
 ### Slide animations of the teacher (2026-12-09, for the mid-evaluation)
 - Watched the student video (23 s, 1038×588, 30 fps): a three.js page screen-recorded while orbiting by hand. Dark navy

@@ -1041,3 +1041,33 @@ Vs published 11-type means: +0.98 vs AdaIR (M2IR), +0.91 vs OneRestore, +0.50 vs
 BioIR-B. Vs the repo's BioIR per class: low +0.02, haze -0.38, rain -0.58, haze+rain -0.74, low+haze +0.36,
 low+rain +0.01, snow -0.74, low+snow -0.02, haze+snow -0.27, low+haze+rain +0.49, low+haze+snow +0.34 (mean -0.14).
 A full evaluation of this checkpoint (held-out tile choice, then the full test plain and x8) runs on Elgin (log.md).
+
+### A33. CDD-11 epoch 190: full evaluation on Elgin (2026-12-13; partly invalid, Elgin GPU1 is faulty)
+Checkpoint `runs/cdd11_s256/epochs/epoch_190.pt` (EMA), the chain's final protocol: tile size chosen on 20 held-out
+training scenes per class, then the full CDD-11 test (11 x 200, OneRestore protocol), plain and x8. True fp32 (Turing).
+JSONs copied to `runs/cdd11_eval_ep190/` on qbits. Held-out tile check: 384 29.019, 512 29.548, 640 29.463 (all three on
+GPU1), 720 29.608 (GPU2) -> 720 chosen.
+
+| run | low | haze | rain | haze+rain | low+haze | low+rain | snow | low+snow | haze+snow | low+haze+rain | low+haze+snow | mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ours ep 190, plain, 512-px tiles (qbits per-epoch test, TF32) | 27.16 / 0.8339 | 34.39 / 0.9921 | 33.90 / 0.9677 | 30.90 / 0.9647 | 26.47 / 0.8286 | 26.18 / 0.8064 | 35.52 / 0.9770 | 25.99 / 0.8002 | 31.33 / 0.9704 | 25.71 / 0.7994 | 25.68 / 0.7992 | **29.38 / 0.8854** |
+| ours ep 190, plain, 720-px tiles (Elgin GPU2, fp32) | 27.26 / 0.8335 | 33.39 / 0.9903 | 34.09 / 0.9681 | 30.71 / 0.9637 | 26.34 / 0.8273 | 26.18 / 0.8058 | 35.45 / 0.9769 | 26.04 / 0.7990 | 30.69 / 0.9684 | 25.60 / 0.7978 | 25.60 / 0.7970 | 29.21 / 0.8844 |
+| ours ep 190, x8, 720-px tiles (Elgin GPU2; GPU1's 6 classes invalid) | - | - | - | - | - | - | 35.72 / 0.9781 | 26.13 / 0.8019 | 30.96 / 0.9701 | 25.68 / 0.8006 | 25.65 / 0.7994 | - |
+| BioIR (its repo's CDD.xlsx, likely the small model) | 27.14 / 0.8338 | 34.77 / 0.9922 | 34.48 / 0.9696 | 31.64 / 0.9676 | 26.11 / 0.8297 | 26.17 / 0.8088 | 36.26 / 0.9792 | 26.01 / 0.8035 | 31.60 / 0.9721 | 25.22 / 0.7992 | 25.34 / 0.8015 | 29.52 / 0.8870 |
+
+**GPU1 results are not usable.** GPU1's x8 part (low, haze, rain, haze+rain, low+haze, low+rain) has 4 NaN images
+(low 1, low+haze 2, low+rain 1) and 9-37 images per class that come out 4-13 dB *below* the plain run, while the
+median image gains +0.04 to +0.27 dB, as on GPU2. GPU2's x8 part is clean (0-5 images per class below -0.5 dB,
+150-190 of 200 above plain). Sporadic corruption on one card, matching the garbage gradients / 1.3e30 loss seen on
+GPU1 in the 2026-10-21 DDP test (log.md). So the held-out values for 384 / 512 / 640 (GPU1) are suspect too, and with
+them the choice of 720: on the full test, 720 (GPU2) is 0.17 under 512 (qbits), mostly haze (-1.00) and haze+snow
+(-0.64); low, rain and low+snow are slightly better at 720.
+x8 vs plain at 720, GPU2's 5 classes: snow +0.27, low+snow +0.09, haze+snow +0.27, low+haze+rain +0.08,
+low+haze+snow +0.05 (mean +0.15). If the gain is similar at 512, x8 would be ~29.5, level with the repo's BioIR
+(an estimate, not measured).
+Re-check (2026-12-14, `runs/cdd11_eval_ep190/recheck_x8.py`): GPU1's 10 worst images (the 4 NaN + the 6 biggest
+drops) re-run with x8 / 720 three times on GPU1 and on GPU2: all 60 runs give the same, normal value per image (e.g.
+haze 00018: 41.04, was 25.85 on GPU1; plain 39.04), no NaN. So the model is fine and GPU1 corrupted results only
+now and then during the 7-hour run (a transient hardware fault; ECC is off on Elgin's cards). Nothing from GPU1 is
+used. Note for the final step: on this test 512-px tiles beat 720 by 0.17 dB, while the (partly GPU1) held-out check
+of 20 scenes per class chose 720.
