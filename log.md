@@ -1129,6 +1129,12 @@ numbers; about 2 weeks available. Run on qbits (user; ~5-6 days vs ~10-11 on Elg
   values on both, so it is a transient fault of GPU1 under long load, not the model (cf. GPU1's garbage gradients
   in the 2026-10-21 DDP test). GPU1 results discarded; the 720 tile choice is suspect (3 of 4 held-out settings ran
   on GPU1). Avoid Elgin GPU1 for anything whose numbers we keep. JSONs copied to runs/cdd11_eval_ep190/ on qbits.
+- 2026-12-14 12:35: stage 2 finished 05:23 (epoch 195 29.35, epoch 200 29.37; best stays epoch 190, 29.38).
+  Stage 3 (384-px crops, grad checkpointing, lr 5e-5) started 05:24 from s256 last.pt: step 900/11760 at 12:29,
+  1.1 img/s (47 min per 100 steps; the 7-14 img/s shown at steps 400 / 800 are epoch-boundary artefacts) -> ~85 h
+  + 6 tests of ~1 h: stage 3 ends ~Dec 18 07:00, final step (tile check + x8 on qbits) ~Dec 18 midday. First stage-3
+  test (epoch 205) ~21:00 today. Deleted runs/cdd11_s256/epochs/epoch_185.pt and epoch_195.pt (29.37 / 29.35, below
+  epoch 190); disk 11 -> 11.5 GB free.
 
 ### Slide animations of the teacher (2026-12-09, for the mid-evaluation)
 - Watched the student video (23 s, 1038×588, 30 fps): a three.js page screen-recorded while orbiting by hand. Dark navy

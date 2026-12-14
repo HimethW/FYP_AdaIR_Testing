@@ -979,7 +979,7 @@ low+haze+rain -0.31, low+haze+snow -0.51 (mean -1.19). Haze classes stay the gap
 its larger-crop stages.
 Weights for epochs 10-90 were deleted on 2026-12-12 and 100-110 on 2026-12-13 to free disk (log.md); the numbers above and the test JSONs stay.
 
-### A32. CDD-11, all 11 classes, BandIR from scratch: stage 2 (runs/cdd11_s256, 256-px crops, started 2026-12-09 13:43, running)
+### A32. CDD-11, all 11 classes, BandIR from scratch: stage 2 (runs/cdd11_s256, 256-px crops, 2026-12-09 13:43 to 2026-12-14 05:23, finished)
 
 Epochs 121-200 on 256-px crops from stage 1's last weights (lr 1e-4 cosine to 1e-6, batch 1 x 32 accumulation,
 mix search every 5 epochs). Same test as A31 (11 x 200 images, OneRestore protocol, 512-px tiles, EMA, TF32),
@@ -1002,10 +1002,12 @@ PSNR / SSIM:
 | ours, epoch 180 | 27.13 / 0.8336 | 34.35 / 0.9922 | 33.89 / 0.9677 | 30.87 / 0.9647 | 26.45 / 0.8289 | 26.19 / 0.8075 | 35.34 / 0.9768 | 25.98 / 0.8010 | 31.27 / 0.9703 | 25.66 / 0.7994 | 25.63 / 0.7992 | **29.34 / 0.8856** |
 | ours, epoch 185 | 27.14 / 0.8338 | 34.39 / 0.9922 | 33.91 / 0.9677 | 30.92 / 0.9647 | 26.47 / 0.8292 | 26.19 / 0.8073 | 35.49 / 0.9770 | 25.99 / 0.8010 | 31.25 / 0.9701 | 25.69 / 0.7994 | 25.69 / 0.7999 | **29.37 / 0.8857** |
 | ours, epoch 190 | 27.16 / 0.8339 | 34.39 / 0.9921 | 33.90 / 0.9677 | 30.90 / 0.9647 | 26.47 / 0.8286 | 26.18 / 0.8064 | 35.52 / 0.9770 | 25.99 / 0.8002 | 31.33 / 0.9704 | 25.71 / 0.7994 | 25.68 / 0.7992 | **29.38 / 0.8854** |
+| ours, epoch 195 | 27.16 / 0.8339 | 34.31 / 0.9916 | 33.85 / 0.9674 | 30.84 / 0.9643 | 26.48 / 0.8288 | 26.19 / 0.8068 | 35.44 / 0.9765 | 26.01 / 0.8010 | 31.21 / 0.9698 | 25.72 / 0.7997 | 25.69 / 0.7997 | **29.35 / 0.8854** |
+| ours, epoch 200 | 27.16 / 0.8340 | 34.37 / 0.9918 | 33.89 / 0.9675 | 30.87 / 0.9644 | 26.48 / 0.8287 | 26.19 / 0.8068 | 35.46 / 0.9766 | 26.01 / 0.8008 | 31.28 / 0.9700 | 25.71 / 0.7996 | 25.68 / 0.7995 | **29.37 / 0.8854** |
 | BioIR (its repo's CDD.xlsx, likely the small model) | 27.14 / 0.8338 | 34.77 / 0.9922 | 34.48 / 0.9696 | 31.64 / 0.9676 | 26.11 / 0.8297 | 26.17 / 0.8088 | 36.26 / 0.9792 | 26.01 / 0.8035 | 31.60 / 0.9721 | 25.22 / 0.7992 | 25.34 / 0.8015 | **29.52 / 0.8870** |
 
 Mix weight a (L1 share) kept by the searches: 0.8135 (ep 125), 0.9007 (ep 130), 0.7103 (ep 135), 0.6226 (ep 140),
-0.8100 (ep 145), 0.8132 (ep 150), 0.8132 (ep 155), 0.8132 (ep 160), 0.9303 (ep 165), 1.0000 (ep 170), 1.0000 (ep 180), 1.0000 (ep 185), 0.9145 (ep 190).
+0.8100 (ep 145), 0.8132 (ep 150), 0.8132 (ep 155), 0.8132 (ep 160), 0.9303 (ep 165), 1.0000 (ep 170), 1.0000 (ep 180), 1.0000 (ep 185), 0.9145 (ep 190), 0.9326 (ep 195).
 At epoch 140: 28.93 / 0.8840 (+0.60 over the end of stage 1). Vs published 11-type means: +0.53 vs AdaIR
 (M2IR), +0.46 vs OneRestore, +0.05 vs EvoIR, -0.12 vs MoCE-IR-S, -1.61 vs BioIR-B. Vs the repo's BioIR per class:
 low -0.32, haze -1.30, rain -0.80, haze+rain -1.36, low+haze -0.07, low+rain -0.27, snow -1.18, low+snow -0.37,
@@ -1040,7 +1042,10 @@ Epoch 190 (test 2026-12-13 15:52): **29.38 / 0.8854, best so far by PSNR** (+0.0
 Vs published 11-type means: +0.98 vs AdaIR (M2IR), +0.91 vs OneRestore, +0.50 vs EvoIR, +0.33 vs MoCE-IR-S, -1.16 vs
 BioIR-B. Vs the repo's BioIR per class: low +0.02, haze -0.38, rain -0.58, haze+rain -0.74, low+haze +0.36,
 low+rain +0.01, snow -0.74, low+snow -0.02, haze+snow -0.27, low+haze+rain +0.49, low+haze+snow +0.34 (mean -0.14).
-A full evaluation of this checkpoint (held-out tile choice, then the full test plain and x8) runs on Elgin (log.md).
+A full evaluation of this checkpoint (held-out tile choice, then the full test plain and x8) ran on Elgin: A33.
+Epochs 195-200: 29.35 / 0.8854 (ep 195), 29.37 / 0.8854 (ep 200); flat at lr ~1e-6. **Stage 2 best: epoch 190, 29.38 /
+0.8854** (+1.05 over the end of stage 1). Weights of epochs 185 and 195 deleted 2026-12-14 (below epoch 190); kept
+epoch_190.pt, epoch_200.pt and last.pt.
 
 ### A33. CDD-11 epoch 190: full evaluation on Elgin (2026-12-13; partly invalid, Elgin GPU1 is faulty)
 Checkpoint `runs/cdd11_s256/epochs/epoch_190.pt` (EMA), the chain's final protocol: tile size chosen on 20 held-out
