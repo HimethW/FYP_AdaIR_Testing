@@ -1076,3 +1076,26 @@ haze 00018: 41.04, was 25.85 on GPU1; plain 39.04), no NaN. So the model is fine
 now and then during the 7-hour run (a transient hardware fault; ECC is off on Elgin's cards). Nothing from GPU1 is
 used. Note for the final step: on this test 512-px tiles beat 720 by 0.17 dB, while the (partly GPU1) held-out check
 of 20 scenes per class chose 720.
+
+### A34. CDD-11, all 11 classes, BandIR from scratch: stage 3 (runs/cdd11_s384, 384-px crops, from 2026-12-14 05:23)
+Epochs 201-230 on 384-px crops from stage 2's last weights (lr 5e-5 cosine to 1e-6, batch 1 x 32 accumulation,
+gradient checkpointing, mix search every 5 epochs). Same test as A31 / A32 (11 x 200 images, OneRestore protocol,
+512-px tiles, EMA, TF32), PSNR / SSIM:
+
+| model | low | haze | rain | haze+rain | low+haze | low+rain | snow | low+snow | haze+snow | low+haze+rain | low+haze+snow | **mean (11)** |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ours, epoch 190 (stage 2 best) | 27.16 / 0.8339 | 34.39 / 0.9921 | 33.90 / 0.9677 | 30.90 / 0.9647 | 26.47 / 0.8286 | 26.18 / 0.8064 | 35.52 / 0.9770 | 25.99 / 0.8002 | 31.33 / 0.9704 | 25.71 / 0.7994 | 25.68 / 0.7992 | **29.38 / 0.8854** |
+| ours, epoch 205 | 27.14 / 0.8338 | 34.46 / 0.9918 | 33.85 / 0.9679 | 30.87 / 0.9641 | 26.56 / 0.8316 | 26.25 / 0.8095 | 35.06 / 0.9757 | 26.09 / 0.8034 | 31.37 / 0.9699 | 25.80 / 0.8023 | 25.76 / 0.8027 | **29.38 / 0.8866** |
+| ours, epoch 210 | 27.16 / 0.8348 | 34.88 / 0.9926 | 33.85 / 0.9679 | 31.10 / 0.9653 | 26.57 / 0.8321 | 26.25 / 0.8110 | 35.36 / 0.9764 | 26.10 / 0.8044 | 31.75 / 0.9713 | 25.78 / 0.8032 | 25.76 / 0.8033 | **29.50 / 0.8875** |
+| BioIR (its repo's CDD.xlsx, likely the small model) | 27.14 / 0.8338 | 34.77 / 0.9922 | 34.48 / 0.9696 | 31.64 / 0.9676 | 26.11 / 0.8297 | 26.17 / 0.8088 | 36.26 / 0.9792 | 26.01 / 0.8035 | 31.60 / 0.9721 | 25.22 / 0.7992 | 25.34 / 0.8015 | **29.52 / 0.8870** |
+
+Mix weight a (L1 share) kept by the searches: starts at 0.9326 (end of stage 2); 0.5000 (ep 205), 0.4720 (ep 210).
+Epoch 205 (test 2026-12-14 21:49): 29.383 / 0.8866, level with epoch 190 (29.384) by PSNR, SSIM +0.0012.
+Epoch 210 (test 2026-12-15 14:36): **29.50 / 0.8875, best so far** (+0.12 over epoch 190; haze +0.49, haze+snow +0.42,
+haze+rain +0.20, low+snow +0.11, low+haze +0.10, snow -0.16, rain -0.05). Vs published 11-type means: +1.10 vs AdaIR
+(M2IR), +1.03 vs OneRestore, +0.62 vs EvoIR, +0.45 vs MoCE-IR-S, -1.04 vs BioIR-B. Vs the repo's BioIR: -0.02 by
+PSNR, +0.0005 by SSIM; per class low +0.02, haze +0.11, rain -0.63, haze+rain -0.54, low+haze +0.46, low+rain +0.08,
+snow -0.90, low+snow +0.09, haze+snow +0.15, low+haze+rain +0.56, low+haze+snow +0.42 (ahead on 8 of 11 classes;
+behind on rain, haze+rain and snow).
+Final evaluation (from 2026-12-15, `scripts/cdd11_final_eval.sh`, starts when stage 3 ends): the best tested epoch on
+the full test at 384 / 512 / 640 / 720-px tiles, plain and x8, into `runs/cdd11_final/`.

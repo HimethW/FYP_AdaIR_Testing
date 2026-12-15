@@ -1135,6 +1135,25 @@ numbers; about 2 weeks available. Run on qbits (user; ~5-6 days vs ~10-11 on Elg
   + 6 tests of ~1 h: stage 3 ends ~Dec 18 07:00, final step (tile check + x8 on qbits) ~Dec 18 midday. First stage-3
   test (epoch 205) ~21:00 today. Deleted runs/cdd11_s256/epochs/epoch_185.pt and epoch_195.pt (29.37 / 29.35, below
   epoch 190); disk 11 -> 11.5 GB free.
+- 2026-12-14 21:49: first stage-3 test, epoch 205: 29.38 / 0.8866 (level with epoch 190 by PSNR, SSIM +0.0012).
+  Mix search after epoch 205 moved a from 0.9326 to 0.5000 (more MS-SSIM weight). results.md A34.
+- 2026-12-15 14:36: epoch 210: **29.50 / 0.8875, best so far** (+0.12 over epoch 190; haze +0.49, haze+snow +0.42,
+  haze+rain +0.20, snow -0.16). 0.02 under the repo's BioIR by PSNR, 0.0005 over it by SSIM. Mix search after
+  epoch 210 kept a = 0.4720. Training at step 4500/11760 (epoch 212) at 19:31, ~3.1 h per epoch -> stage 3 ends
+  ~Dec 18 08:00-09:00. Disk 11 GB free.
+- 2026-12-15 20:18: user: "in the finalevaluation i want a full evaluation. not just the 5 image test. it must cover
+  all tile sizes not just 52. with flips". New `scripts/cdd11_final_eval.sh` replaces step 4 of
+  run_cdd11_scratch.sh: best tested epoch (now 210) on the full CDD-11 test (11 x 200, OneRestore protocol, EMA, TF32
+  as the per-epoch test) at 384, 512, 640 and 720-px tiles, all plain first, then all x8; the held-out tile check
+  (20 scenes per class, plain) is kept only to pick which tile is the headline row without the test set. One
+  setting per call into runs/cdd11_final/test_ep<E>.json (a rerun skips finished settings); table.md rewritten after
+  each. Hooked in without touching the running training: the running wrapper (PID 860327) reads its own open copy of
+  the old script, so its old step 4 is skipped by a placeholder `runs/cdd11_final/done`; the script file itself was
+  replaced (new file, same name) so the committed copy points to the new step. The watcher (PID 1271201, started
+  detached, log runs/cdd11_final/final.out) checks every 10 min and starts when stage 3 has finished and its
+  training process is gone. Dry run OK (picks epoch 210; table writer tested on the epoch-190 Elgin JSONs).
+  Estimate on qbits alone (1.56 s per image plain at 512): held-out ~25 min, four plain runs ~3.5-4 h, four x8 runs
+  ~27 h (5-8.5 h each) -> all done ~Dec 19 afternoon, before the Dec 21 deadline.
 
 ### Slide animations of the teacher (2026-12-09, for the mid-evaluation)
 - Watched the student video (23 s, 1038×588, 30 fps): a three.js page screen-recorded while orbiting by hand. Dark navy

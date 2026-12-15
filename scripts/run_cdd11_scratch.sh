@@ -12,8 +12,8 @@
 #   Every class: 1,143 samples per epoch (all training scenes once); 40 scenes held out (splits/cdd11_val_scenes.txt)
 #   for validation, the mix search and the tile choice. Full CDD-11 test (11 x 200 images, OneRestore protocol,
 #   512-px tiles, EMA weights) every 10 epochs in stage 1 and every 5 in stages 2-3; those epochs' weights are kept.
-#   4. Final: best tested epoch; tile size re-chosen on 20 held-out scenes per class; that tile size once on the
-#      full test, plain and with the x8 flips / rotations.
+#   4. Final evaluation: scripts/cdd11_final_eval.sh (since 2026-12-15; started on its own, it waits for stage 3):
+#      best tested epoch on the full test at 384 / 512 / 640 / 720-px tiles, plain and with the x8 flips / rotations.
 # Start detached:  setsid nohup bash scripts/run_cdd11_scratch.sh >> runs/cdd11_scratch.out 2>&1 < /dev/null &
 # Running it again resumes: finished stages are skipped, an interrupted stage resumes from its last.pt.
 set -e
@@ -56,28 +56,5 @@ if ! done_stage cdd11_s384; then
     --ckpt_every 50 --keep_epochs_every 5 --test_every 5 $TEST
 fi
 
-OUT=runs/cdd11_final
-mkdir -p $OUT
-if [ ! -f $OUT/done ]; then
-  BEST=$(python -c '
-import glob, json, numpy as np
-mean = lambda f: np.mean([v["psnr"] for v in json.load(open(f))["results"].values()])
-f = max(glob.glob("runs/cdd11_s*/test/epoch_*.json"), key=mean)
-print(f.replace("/test/", "/epochs/").replace(".json", ".pt"), int(json.load(open(f))["epoch"]))')
-  CK=${BEST% *}; EP=${BEST#* }
-  say "final: best tested epoch $EP ($CK); held-out tile check"
-  python tools/cdd_infer_sweep.py --ckpt $CK --sets cdd11val --limit 20 --settings tile384 tile512 tile640 tile720 \
-    --out $OUT/heldout_ep$EP.json 2>&1 | grep -v -i "warning\|autocast"
-  T=$(python -c '
-import json, sys, numpy as np
-r = json.load(open(sys.argv[1]))
-print(max((k for k in r if k != "meta"), key=lambda k: np.mean([v["psnr"] for v in r[k].values()]))[4:])' \
-    $OUT/heldout_ep$EP.json)
-  SETS="tile${T}_x8"
-  [ "$T" != "512" ] && SETS="tile$T tile${T}_x8"
-  say "chosen tile $T; full test: $SETS"
-  python tools/cdd_infer_sweep.py --ckpt $CK --sets cdd11 --settings $SETS --out $OUT/test_ep${EP}_tile$T.json 2>&1 \
-    | grep -v -i "warning\|autocast"
-  touch $OUT/done
-fi
+# 4. Final evaluation: scripts/cdd11_final_eval.sh (run separately since 2026-12-15).
 say "all stages done"
