@@ -1154,6 +1154,16 @@ numbers; about 2 weeks available. Run on qbits (user; ~5-6 days vs ~10-11 on Elg
   training process is gone. Dry run OK (picks epoch 210; table writer tested on the epoch-190 Elgin JSONs).
   Estimate on qbits alone (1.56 s per image plain at 512): held-out ~25 min, four plain runs ~3.5-4 h, four x8 runs
   ~27 h (5-8.5 h each) -> all done ~Dec 19 afternoon, before the Dec 21 deadline.
+- 2026-12-16 07:27: epoch 215: **29.55 / 0.8878, best so far** (+0.04 over epoch 210: snow +0.27, rain +0.11). Now
+  +0.03 over the repo's BioIR by PSNR (29.52) and +0.0008 by SSIM. Mix search after epoch 215 kept a = 0.4163.
+  results.md A34.
+- 2026-12-16 20:47: qbits rebooted at 09:13 today (cause not in the logs; the journal of the previous boot stops on
+  Dec 15 20:15). Training, the wrapper and the final-eval watcher were gone; last log line step 6000 at 08:44,
+  last.pt saved 09:07 at step 6050 (loads fine, mix a 0.4163 kept). ~11.5 h lost. Restarted 20:48: the wrapper
+  (`setsid nohup bash scripts/run_cdd11_scratch.sh`, skips finished stages) resumed stage 3 from last.pt at step 6050
+  (epoch 216), GPU 99 %; the watcher `scripts/cdd11_final_eval.sh` restarted too (waiting). New estimate: 5,710 steps
+  (~45 h) + tests of epochs 220 / 225 / 230 + 2 mix searches -> stage 3 ends ~Dec 18 21:30; final evaluation (~31 h)
+  done ~Dec 20 05:00. Disk 11 GB free.
 
 ### Slide animations of the teacher (2026-12-09, for the mid-evaluation)
 - Watched the student video (23 s, 1038×588, 30 fps): a three.js page screen-recorded while orbiting by hand. Dark navy
