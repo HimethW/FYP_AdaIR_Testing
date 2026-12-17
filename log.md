@@ -1164,6 +1164,24 @@ numbers; about 2 weeks available. Run on qbits (user; ~5-6 days vs ~10-11 on Elg
   (epoch 216), GPU 99 %; the watcher `scripts/cdd11_final_eval.sh` restarted too (waiting). New estimate: 5,710 steps
   (~45 h) + tests of epochs 220 / 225 / 230 + 2 mix searches -> stage 3 ends ~Dec 18 21:30; final evaluation (~31 h)
   done ~Dec 20 05:00. Disk 11 GB free.
+- 2026-12-17 11:54: epoch 220: 29.547 / 0.8879, best by a hair (+0.001 over epoch 215, SSIM +0.0001; flat). Mix
+  search after epoch 220 kept a = 0.3383. Training at step 7860/11760 at 12:24 -> stage 3 ends ~Dec 18 21:30.
+- 2026-12-17 12:39: user: "Yes, use Elgin GPU2" (to run part of the final x8 evaluation there). Elgin GPU2's real speed
+  (from the 2026-12-13 run): 2.91 s per image plain at 720 and 22.8 s per image x8 at 720, ~2.8x slower than qbits
+  (not ~2x as I had said). Estimated full x8 runs on Elgin: 720 ~14 h, 640 ~21 h, 512 ~22 h, 384 ~23 h; on qbits
+  4.6 / 7.1 / 7.4 / 7.8 h. Two x8 runs on Elgin would end later than qbits alone, so Elgin GPU2 takes one:
+  tile384_x8 (the slowest, and the lowest tile on the held-out check). qbits keeps the held-out check, the four plain
+  runs and x8 at 512 / 720 / 640 (~23 h); Elgin ~23 h in parallel -> final evaluation done ~Dec 19 21:00 instead of
+  ~Dec 20 05:00. New `scripts/cdd11_final_elgin.sh` (Elgin side: GPU2 only, fp32, skips finished settings, writes
+  <json>.done); `scripts/cdd11_final_eval.sh` now copies the weights to Elgin (sha256 checked), starts that script
+  over ssh, polls it, fetches its JSON, checks it against qbits' plain run at the same tile (no NaN, no class with
+  more than 8 images over 0.5 dB below plain) and merges it marked "Elgin GPU2, fp32"; if Elgin is unreachable for
+  6 h, the run dies, or the check fails, qbits runs tile384_x8 itself. Check tested on the epoch-190 parts: GPU2's
+  passes (0-5 images per class below), GPU1's fails (NaN, 9-37 below). Launch path tested on Elgin GPU2 with 1
+  image per class (tile720, epoch 220, 36 s): copy, sha256, start, status, fetch all fine; the first try showed ssh
+  waiting for the remote job to end, fixed by backgrounding only the job (ssh now returns in 1 s). Test files on
+  Elgin removed. Elgin code fast-forwarded to 10ed3da. Elgin GPU0 has another user's job (6.5 GB), not used.
+  Old watcher (PID 7274, only sleeping) stopped; new watcher PID 19870 (runs/cdd11_final/final.out), waiting.
 
 ### Slide animations of the teacher (2026-12-09, for the mid-evaluation)
 - Watched the student video (23 s, 1038×588, 30 fps): a three.js page screen-recorded while orbiting by hand. Dark navy

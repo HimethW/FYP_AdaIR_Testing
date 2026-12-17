@@ -1088,9 +1088,10 @@ gradient checkpointing, mix search every 5 epochs). Same test as A31 / A32 (11 x
 | ours, epoch 205 | 27.14 / 0.8338 | 34.46 / 0.9918 | 33.85 / 0.9679 | 30.87 / 0.9641 | 26.56 / 0.8316 | 26.25 / 0.8095 | 35.06 / 0.9757 | 26.09 / 0.8034 | 31.37 / 0.9699 | 25.80 / 0.8023 | 25.76 / 0.8027 | **29.38 / 0.8866** |
 | ours, epoch 210 | 27.16 / 0.8348 | 34.88 / 0.9926 | 33.85 / 0.9679 | 31.10 / 0.9653 | 26.57 / 0.8321 | 26.25 / 0.8110 | 35.36 / 0.9764 | 26.10 / 0.8044 | 31.75 / 0.9713 | 25.78 / 0.8032 | 25.76 / 0.8033 | **29.50 / 0.8875** |
 | ours, epoch 215 | 27.18 / 0.8349 | 34.89 / 0.9930 | 33.96 / 0.9684 | 31.09 / 0.9654 | 26.61 / 0.8335 | 26.24 / 0.8103 | 35.63 / 0.9775 | 26.09 / 0.8040 | 31.78 / 0.9717 | 25.79 / 0.8039 | 25.76 / 0.8033 | **29.55 / 0.8878** |
+| ours, epoch 220 | 27.20 / 0.8353 | 34.87 / 0.9924 | 33.94 / 0.9682 | 31.14 / 0.9655 | 26.63 / 0.8337 | 26.26 / 0.8109 | 35.63 / 0.9771 | 26.13 / 0.8053 | 31.65 / 0.9713 | 25.82 / 0.8039 | 25.77 / 0.8035 | **29.55 / 0.8879** |
 | BioIR (its repo's CDD.xlsx, likely the small model) | 27.14 / 0.8338 | 34.77 / 0.9922 | 34.48 / 0.9696 | 31.64 / 0.9676 | 26.11 / 0.8297 | 26.17 / 0.8088 | 36.26 / 0.9792 | 26.01 / 0.8035 | 31.60 / 0.9721 | 25.22 / 0.7992 | 25.34 / 0.8015 | **29.52 / 0.8870** |
 
-Mix weight a (L1 share) kept by the searches: starts at 0.9326 (end of stage 2); 0.5000 (ep 205), 0.4720 (ep 210), 0.4163 (ep 215).
+Mix weight a (L1 share) kept by the searches: starts at 0.9326 (end of stage 2); 0.5000 (ep 205), 0.4720 (ep 210), 0.4163 (ep 215), 0.3383 (ep 220).
 Epoch 205 (test 2026-12-14 21:49): 29.383 / 0.8866, level with epoch 190 (29.384) by PSNR, SSIM +0.0012.
 Epoch 210 (test 2026-12-15 14:36): **29.50 / 0.8875, best so far** (+0.12 over epoch 190; haze +0.49, haze+snow +0.42,
 haze+rain +0.20, low+snow +0.11, low+haze +0.10, snow -0.16, rain -0.05). Vs published 11-type means: +1.10 vs AdaIR
@@ -1104,5 +1105,9 @@ MoCE-IR-S, -0.99 vs BioIR-B. **Vs the repo's BioIR: +0.03 by PSNR, +0.0008 by SS
 low +0.04, haze +0.12, rain -0.52, haze+rain -0.55, low+haze +0.50, low+rain +0.07, snow -0.63, low+snow +0.08,
 haze+snow +0.18, low+haze+rain +0.57, low+haze+snow +0.42 (ahead on 8 of 11).
 qbits rebooted 2026-12-16 09:13; stage 3 resumed from last.pt (step 6050) at 20:48 (log.md).
+Epoch 220 (test 2026-12-17 11:54): 29.547 / 0.8879, best by a hair (+0.001 over epoch 215; flat). Vs the repo's BioIR:
++0.03 by PSNR, +0.0009 by SSIM; per class low +0.06, haze +0.10, rain -0.54, haze+rain -0.50, low+haze +0.52,
+low+rain +0.09, snow -0.63, low+snow +0.12, haze+snow +0.05, low+haze+rain +0.60, low+haze+snow +0.43 (ahead on 8 of 11).
 Final evaluation (from 2026-12-15, `scripts/cdd11_final_eval.sh`, starts when stage 3 ends): the best tested epoch on
 the full test at 384 / 512 / 640 / 720-px tiles, plain and x8, into `runs/cdd11_final/`.
+From 2026-12-17, tile384_x8 runs on Elgin GPU2 (fp32, checked against qbits' plain run before merging), the rest on qbits (TF32).

@@ -67,7 +67,7 @@ else
     say "Elgin part already $ST"
   elif [ "$ST" = idle ] && elgin "mkdir -p $EL/$OUT" && scp -q -o BatchMode=yes $CK elgin:$EL/$OUT/epoch_$EP.pt \
        && [ "$(sha256sum < $CK | cut -c1-64)" = "$(elgin "sha256sum < $EL/$OUT/epoch_$EP.pt" | cut -c1-64)" ] \
-       && elgin "cd $EL && setsid nohup bash scripts/cdd11_final_elgin.sh $OUT/epoch_$EP.pt $EF $EX8 >> $OUT/elgin.out 2>&1 < /dev/null &"; then
+       && elgin "cd $EL || exit 1; setsid nohup bash scripts/cdd11_final_elgin.sh $OUT/epoch_$EP.pt $EF $EX8 >> $OUT/elgin.out 2>&1 < /dev/null &"; then
     say "started $EX8 on Elgin GPU2 (weights copied, sha256 matches; log $EL/$OUT/elgin.out)"
   else
     say "Elgin not reachable or the copy failed (status '$ST'): qbits runs $EX8 too"
